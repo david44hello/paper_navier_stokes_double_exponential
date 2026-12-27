@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: "Double exponential bounds for Navier–Stokes flow from analytic hypotheses"
+  description: >-
+    The six compared statements concern unforced incompressible flow in three dimensions at unit viscosity.
+    The joint result concentration_and_count combines Proposition 4.1, Corollaries 4.2 and 5.3 and Proposition 7.1
+    with one common tail threshold for each sufficiently small positive speed threshold. Theorem 5.1 (theorem_5_1) controls all spatial derivatives of a classical solution
+    on [0,T] under a uniform critical L³ bound A ≥ 2. Classical flows are smooth, with velocity, pressure and all mixed derivatives uniformly in spatial L² on compact time intervals. Theorem 6.1 (theorem_6_1) controls interior speed for a solution smooth on a neighborhood of the closed larger cylinder given the uniform spatial L³ bound A ≥ 2 on B(x,4r) for times [t−4r²,t], without a pressure bound.
+    The global and local blowup criteria corollary_5_2 and corollary_6_2 are limit superior statements.
+    The latter assumes a local energy inequality for tests supported before the terminal time and local energy, dissipation and L^(3/2) pressure bounds up to that time. The separate counting
+    statement proposition_7_1 gives the single-scale charge, cover and cubic singular point count for every
+    sufficiently small positive threshold, with charge and cover for positive radii below √T. All six are conditional deductions. The inputs include Tao's weighted and Gaussian
+    estimates, Jia and Šverák's regularity theorem, heat, Stokes and mild solution theory, harmonic and elliptic estimates,
+    pressure localization, Sobolev and interpolation bounds, energy testing, scaling, compactness and calculus.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP]
+  msc2020: [35Q30, 35B44, 35B65, 76D05]
+sources:
+- title: "Two Exponentials Suffice to Bound 3D Navier–Stokes Speed in Terms of the Critical Lebesgue Norm"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25675590
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25675590
+  relationship: formalizes
+  note: "2026. Concept DOI. Statements and numbering follow version 1, DOI 10.5281/zenodo.25675591."
+- title: Quantitative bounds for critically bounded solutions to the Navier-Stokes equations
+  authors: [Terence Tao]
+  id: 10.1090/pspum/104/01874
+  location: https://doi.org/10.1090/pspum/104/01874
+  type: paper
+  relationship: other
+  note: "2021. Tao41 and Tao43 assume the integrated estimate of Lemma 4.1 and Proposition 4.3 for t0 = T/20000, in the numbering of arXiv 1908.04958v2."
+- title: Local-in-space estimates near initial time for weak solutions of the Navier-Stokes equations and forward self-similar solutions
+  authors: [Hao Jia, Vladimír Šverák]
+  id: 10.1007/s00222-013-0468-x
+  location: https://doi.org/10.1007/s00222-013-0468-x
+  type: paper
+  relationship: other
+  note: "2014. JiaSverak21 uses Theorem 2.1 at m = 6 for smooth fields and JSHolder its zero-drift case, in the numbering of arXiv 1204.0529v1."
+related_formalizations:
+- id: https://github.com/david44hello/paper_reverse-square-functions-knapp-restriction/tree/ad5f3d8fd5c4f4d54a8218fdb68bc549dc562467/lean
+  relationship: builds-on
+  note: >-
+    The lattice tiling and summable weight argument in ReverseSquareKnapp/Square/FreeFromPeriodic/Weight.lean
+    is adapted to Lean 4.37.1 in CriticalFlow/Lattice.lean. It supplies the summability used by the discrete estimates.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Double exponential bounds for Navier–Stokes flow from analytic hypotheses"
+  abstract: >-
+    Given the specified analytic results, a uniform spatial L³ norm bound A of at least two for a classical solution
+    gives a double exponential bound exp(exp(C A^C)) on speed multiplied by the square root of elapsed time.
+    An interior version, concentration estimates, logarithmic blowup criteria and singular point counts are included.
+status:
+  scope: >-
+    All six comparisons have explicit hypotheses. The proof library also includes the exceptional cube and slab results, the vorticity transfer estimate,
+    the interior derivative lemma, the initial cubic criterion, the general finite scale count and the weak L^p and gradient estimates.
+    The analytic hypotheses are listed in WHAT_TO_READ.md and stated in full in CriticalFlow/Defs.lean.
+    Historical comparisons and claims of novelty are outside the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The global bounds are pointwise. The lower logarithmic density is specified by an eventual positive
+    lower bound on the proportion. The count bounds every finite subset using extended real lower limits.
+    The derivative at a time endpoint is taken within the solution domain. The whole-space proof uses
+    Hölder regularity away from exceptional cubes. A Newton potential of the local vorticity and a harmonic remainder recover velocity, giving a lower
+    bound on vorticity energy. The global breakdown condition excludes continuation past T, which follows
+    in particular from failure of extension to T. The open goals are confined to the comparison challenges. The statements are deductions given analytic inputs, not unconditional regularity results.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CriticalFlow
+  statements:
+  - source: "Proposition 4.1 gives energy on an annulus and on a regular compact subset. GlobalInputs, CountInputs, LocalCompactness, EnergyInequality, WeakBalance, HelmholtzDensity and WeakCompactness. For each sufficiently small positive speed threshold one tail threshold works for all four joint assertions. The classical flow is defined on [−1,0]. The initial high-speed tail energy is at most M ≥ 2, and the final speed at the origin exceeds the speed threshold. Corollary 4.2 gives persistent energy including at the weak trace. The same hypotheses as the Proposition 4.1 row. At each singular point one weak trace serves all scales. The lower bound holds on the specified interval through T for every 0 < r ≤ √T. The classical flow is defined on [0,T) with T > 0. Corollary 5.3 gives the cubic integral lower bound at late times. The same hypotheses as the Proposition 4.1 row. Below a positive initial radius strictly less than √T the eventual logarithmic proportion has a fixed positive lower bound. For any fixed neighborhood of a singular point, the coefficient is uniform once the tail bound and that proportion bound are fixed."
+    lean: CriticalFlow.concentration_and_count
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1 gives the double exponential bound on speed and all spatial derivatives. GlobalInputs. Classical flow on [0,T] for T > 0 has spatial L³ norm bounded by A ≥ 2 there. The conclusion holds at every point for positive times through T with a constant depending only on derivative order."
+    lean: CriticalFlow.theorem_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 5.2 gives the global logarithmic blowup criterion. GlobalInputs, BoundedMildWellPosed and BoundedClassicalContinuation. Classical flow on [0,T), T > 0. No classical extension beyond the finite terminal time. The conclusion is an infinite limit superior."
+    lean: CriticalFlow.corollary_5_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 gives the interior double exponential speed bound at every positive radius. LocalInputs. The solution is smooth on a neighborhood of the closed cylinder with ball of radius 4r and times [t−4r²,t]. The spatial L³ norm over that ball is bounded by A ≥ 2 throughout. There is no prescribed pressure norm."
+    lean: CriticalFlow.theorem_6_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 6.2 gives the interior logarithmic blowup criterion. LocalInputs, CalderonZygmundRiesz and HarmonicInteriorEstimate. The flow is smooth on Ω × (T−τ,T) for open Ω and τ > 0. Local energy is bounded, the spatial gradient is square integrable and pressure is integrable to power 3/2 up to the terminal time on each interior ball and shorter time interval. The local energy inequality uses tests supported before the terminal time."
+    lean: CriticalFlow.corollary_6_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 7.1 gives a cover and two lower-limit inequalities. CountInputs. The charge, cover and count hold for every sufficiently small positive threshold. The charge and cover use positive radii strictly below the square root of the terminal time. Finite subsets encode the cardinal bound, including the infinite lower-limit case. The flow is classical on [0,T), T > 0."
+    lean: CriticalFlow.proposition_7_1
+    module: RegistryChallenge
+    status: proved
