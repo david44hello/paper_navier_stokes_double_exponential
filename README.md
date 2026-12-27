@@ -1,0 +1,24 @@
+# Two Exponentials Suffice to Bound 3D Navier–Stokes Speed in Terms of the Critical Lebesgue Norm
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-27)  
+**Permanent record:** https://mathpreprints.org/MDZGX.RCMCJ  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25675591  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25675590
+
+## Abstract
+
+We consider the unforced incompressible Navier–Stokes equations on ℝ³ with viscosity one. If the velocity u of a classical solution satisfies ‖u(s)‖_{L³} ≤ A for 0 ≤ s ≤ t, where A ≥ 2, we prove that √t ‖u(t)‖_{L∞} ≤ exp(exp(C A^C)) with an absolute constant C. This removes one exponential from Tao's bound for the same solutions. A double exponential was known before under axial symmetry or with spatial weights. The same bound holds in the interior of a space-time cylinder, using only a bound on the spatial L³ norm of the velocity uniform in time on a larger cylinder. No bound on the pressure is needed. Suppose now that a classical solution breaks down at a first singular time T. Then, for some absolute constants θ, β > 0, the integral of |u|³/(log log(e^e + |u|))^θ over ℝ³ is not bounded by any constant multiple of (log log(1/(T − t)))^β as t → T. Near a singular point, one whole-space measurement of the kinetic energy carried at high speed at an earlier time determines a lower bound for the energy in an annulus around the point, at all times close to T and, for the weak L² trace, at T. The number of singular points at time T is at most a constant times the cube of the lower limit of the weak L³ norm as t → T. The proof of the speed bound finds a box in which the flow is regular. It moves from one exceptional unit cube to the next so that one coordinate increases at every move, and then it propagates vorticity through the box with a weight that is convex in time.
+
+## Contents
+
+- `paper/navier_stokes_double_exponential_v1.pdf`: the paper (v1, 19 pages).
+- `paper/navier_stokes_double_exponential_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

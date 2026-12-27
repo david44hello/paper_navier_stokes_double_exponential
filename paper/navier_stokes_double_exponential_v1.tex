@@ -1,0 +1,1647 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Two Exponentials Suffice to Bound 3D Navier--Stokes Speed in Terms of the Critical Lebesgue Norm},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Critical bounds for Navier--Stokes flow]{Two Exponentials Suffice to Bound 3D Navier--Stokes Speed in Terms of the Critical Lebesgue Norm}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q30; Secondary 35B44, 35B65, 76D05}
+\keywords{Navier--Stokes equations, critical norm, quantitative regularity, blowup rate, singular points, unique continuation}
+
+
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25675591}{December 27, 2026, 04:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MDZGX.RCMCJ}{mathpreprints.org/MDZGX.RCMCJ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the unforced incompressible Navier--Stokes equations on $\mathbb R^3$ with viscosity one.
+If the velocity $u$ of a classical solution satisfies $\|u(s)\|_{L^3}\le A$ for $0\le s\le t$, where $A\ge2$, we prove that $\sqrt t\,\|u(t)\|_{L^\infty}\le\exp\exp(CA^C)$ with an absolute constant $C$.
+This removes one exponential from Tao's bound for the same solutions. A double exponential was known before under axial symmetry or with spatial weights.
+The same bound holds in the interior of a space-time cylinder, using only a bound on the spatial $L^3$ norm of the velocity uniform in time on a larger cylinder. No bound on the pressure is needed.
+Suppose now that a classical solution breaks down at a first singular time $T$. Then, for some absolute constants $\theta,\beta>0$, the integral of $|u|^3/(\log\log(e^e+|u|))^\theta$ over $\mathbb R^3$ is not bounded by any constant multiple of $(\log\log(1/(T-t)))^\beta$ as $t\to T$.
+Near a singular point, one whole-space measurement of the kinetic energy carried at high speed at an earlier time determines a lower bound for the energy in an annulus around the point, at all times close to $T$ and, for the weak $L^2$ trace, at $T$.
+The number of singular points at time $T$ is at most a constant times the cube of the lower limit of the weak $L^3$ norm as $t\to T$.
+The proof of the speed bound finds a box in which the flow is regular. It moves from one exceptional unit cube to the next so that one coordinate increases at every move, and then it propagates vorticity through the box with a weight that is convex in time.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MDZGX.RCMCJ}{mathpreprints.org/MDZGX.RCMCJ} and \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 04:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25675591}{doi:10.5281/zenodo.25675591} (latest \href{https://doi.org/10.5281/zenodo.25675590}{25675590}) \textperiodcentered{} \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+We consider the unforced Navier--Stokes equations on $\mathbb R^3$ at
+unit viscosity,
+\[
+ \partial_t u+(u\cdot\nabla)u=\Delta u-\nabla p,\qquad
+ \nabla\cdot u=0 ,
+\]
+with velocity $u$ and pressure $p$. How fast can the flow become while the
+spatial $L^3$ norm of its velocity stays bounded? This norm is critical: it is
+unchanged by the scaling of the equations. Tao \cite{Tao} gave the first
+explicit answer, with three exponentials. We show that two suffice, for
+every classical solution. If $u$ is a classical solution on $[0,T]$ and
+$\|u(t)\|_3\le A$ for $0\le t\le T$, where $A\ge2$, then
+\[
+ \sqrt t\,\|u(t)\|_\infty\le\exp\exp(CA^C)\qquad(0<t\le T)
+\]
+with an absolute constant $C$, which does not depend on the solution, on its
+energy or on $T$. Theorem~\ref{thm:regular} states this together with bounds
+for all spatial derivatives, and Theorem~\ref{thm:local} is an interior version
+of the bound for the speed.
+Table~\ref{tab:known} compares these results with earlier ones.
+
+As in \cite{Tao}, a classical solution is smooth, and on each compact time
+interval of existence the spatial $L^2$ norms of the velocity, the pressure and
+all their derivatives are bounded. On $\mathbb R^3$ the pressure is the usual one,
+given by Riesz transforms. In local estimates we may subtract a function of time from it.
+In Theorem~\ref{thm:local}, $p$ is any smooth function that satisfies the
+equations together with $u$ in the cylinder. We write $\|\cdot\|_p$ for the norm of
+$L^p(\mathbb R^3)$, and $C$ is an absolute constant that may change from line to line.
+We call $T$ the first singular time of a classical solution on $[0,T)$ if the
+solution does not extend to a classical solution on $[0,T]$.
+A point is singular at $T$ if the speed is unbounded in every sufficiently small backward
+space-time cylinder about that point ending at $T$.
+We write $Q_r(x,t)=B_r(x)\times(t-r^2,t]$, omitting the center
+when clear and excluding the top when the solution is defined
+only before $t$.
+
+\begin{table}[t]
+\centering\small
+\caption{Earlier bounds and the bounds of this paper. $C$ is an absolute
+constant, and $C_q$, $C_s$, $C_\varepsilon$ depend only on the index.
+\emph{Upper part:} $A\ge2$ (sufficiently large for Barker) controls the velocity
+norms uniformly in time and, for Barker, the space-time integral of $|p|^{3/2}$.
+The bounds are for the speed in scaled units, and the interior regions differ.
+Palasek's norm is the $L^q$ norm of $\varrho^{1-3/q}u$, with $\varrho$ the distance
+to the axis. \emph{Lower part:} $M$, sufficiently large, bounds the weak $L^3$ norm, all
+sequences of times approach the first singular time, $3<s\le10/3$ and
+$\varepsilon>0$. The classes of solutions differ, see Section~\ref{sec:count}.}
+\label{tab:known}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Hypothesis & Bound\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Maximal speed}}\\
+Tao \cite[Thm.~1.2]{Tao} & $L^3$ norm on $\mathbb R^3$ & $\exp\exp\exp(CA^C)$\\
+Palasek \cite[Thm.~1]{Palasek} & weighted $L^q$ norm, $3<q<\infty$ & $\exp\exp(C_qA^{C_q})$\\
+ & same with $2<q\le3$, axial symmetry & $\exp\exp(C_qA^{C_q})$\\
+Barker \cite[Thm.~1]{BarkerLocal} & local $L^3$ norm and pressure, short final layer & $\exp\exp\exp(CA^C)$\\
+\textbf{Theorem~\ref{thm:regular}} & $L^3$ norm on $\mathbb R^3$ & $\exp\exp(CA^C)$\\
+\textbf{Theorem~\ref{thm:local}} & local $L^3$ norm & $\exp\exp(CA^C)$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Number of singular points at the first singular time}}\\
+Barker \cite[Thm.~2, Rem.~1]{Barker} & bound along a sequence of times & $CM^{20}$, \ $C_sM^{6s}$\\
+ & bound at all times before & $C_sM^{2s}$\\
+Popkin \cite[Thm.~B]{Popkin}, see Section~\ref{sec:count} & bound along a sequence of times & $C_\varepsilon M^{9+\varepsilon}$\\
+\textbf{Proposition~\ref{prop:count}} & bound along a sequence of times & $CM^3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Escauriaza, Seregin and \v Sver\'ak \cite{ESS} proved that a bound on the
+$L^3$ norm rules out breakdown, see \cite[Theorem~1.1]{Tao}.
+Tao \cite[Theorems 1.2 and 1.4]{Tao} obtained a triple exponential
+velocity bound from this norm and a corresponding triple logarithmic
+lower bound along a sequence approaching breakdown. Palasek
+\cite[Theorem 1]{Palasek} reached a double exponential for a family
+of weighted critical spaces, including unweighted $L^3$ under axial
+symmetry. Our main result, Theorem~\ref{thm:regular}, gives the double
+exponential estimate in unweighted $L^3$ for general flows.
+
+\begin{itemize}
+\item Corollary~\ref{cor:orlicz} shows that the integral of $|u|^3$, even with
+$|u|^3$ divided by a small power of a double logarithm of $|u|$, grows at least at a
+double logarithmic rate along a sequence of times approaching $T$. This is a
+statement about the limit superior. Compare the conjecture in
+\cite[Remark 1.6]{Tao} and the results with four logarithms in
+\cite[Theorem 2]{BPMild} and \cite[Theorem A]{BPop}.
+\item Corollary~\ref{cor:persist} gives a lower bound for the energy in an
+annulus of scale $r$ around a singular point. It depends only on the kinetic energy
+at high speed at the one time $T-r^2$. If this energy, in scaled units, is bounded
+for a set of scales $r$ of positive lower logarithmic density, then the integral of
+$|u|^3$ near the point has a logarithmic lower bound
+at every sufficiently late time (Corollary~\ref{cor:density}).
+Barker and Prange \cite[Theorem 1]{BP} obtain a logarithmic bound
+on shrinking balls under a uniform weak $L^3$ bound. Compare also the
+local questions in \cite{BarkerLocal}.
+\item In Section~\ref{sec:local} we prove the interior bound without
+a prescribed pressure norm. Following the approach of Wolf
+\cite{Wolf} and Chamorro, Lemari\'e-Rieusset and Mayoufi
+\cite[Section~2 and Lemma~3.2(A)]{CLM}, we use a harmonic correction.
+We estimate the time integral of a harmonic pressure gradient by
+spatial averaging. Adding this integral
+to the velocity leaves the vorticity unchanged. We use the perturbed
+regularity criterion of Jia and \v Sver\'ak \cite[Theorem 2.1]{JS}
+for the resulting equation. The local blowup criterion
+(Corollary~\ref{cor:local-orlicz}) concerns interior points only and
+assumes in addition that the solution is suitable and that the pressure is
+locally integrable to the power $3/2$ up to the singular time.
+\item Proposition~\ref{prop:count} bounds the number of singular points by a
+constant times the cube of the lower limit of the weak $L^3$ norm as $t\uparrow T$.
+It improves the exponent twenty of
+\cite[Theorem 2]{Barker} to three. Section~\ref{sec:count} compares it
+with the smaller exponents in \cite[Remark~1]{Barker} and \cite{Popkin}
+and names the classes of solutions. The same covering also bounds the number by a
+constant times the lower limit of $r\|\nabla u(T-r^2)\|_2^2$ as $r\downarrow0$.
+\end{itemize}
+
+\paragraph{Where the exponential is saved.}
+The regular-annulus estimate in \cite[Proposition 3.1(vi)]{Tao}
+allows an exponential increase in the radius. This accounts for one
+exponential in the resulting bound \cite[Remark 1.5]{Tao}.
+We follow the strategy of \cite[Section~5]{Tao}: transfer vorticity during
+an interval of regularity (compare \cite[(5.3)--(5.7)]{Tao}), propagate it to
+the final time and sum over disjoint scales (\cite[p.~41]{Tao}).
+Our transfer uses \cite[Proposition 4.3]{Tao}.
+Two steps are new. First, when a cube with large velocity blocks the way, we
+take that cube as the new source of vorticity and keep the scale. Second, we use a
+box on one side of the source and control the error from its far faces.
+For the physical-space concentration approach and quantitative
+intervals of regularity see Barker and Prange
+\cite[Sections~1.1, 3, 6 and~7, Lemmas~27 and~29]{BP}.
+Palasek \cite[Propositions 8--9]{Palasek} uses regularity away
+from an axis and gives a cylindrical backward uniqueness estimate
+that also accommodates slabs. For quantitative regular strips,
+annuli and time intervals see Lei and Ren
+\cite[Theorem B, Remark 8 and Proposition 9]{LR}. Changes of center
+during propagation appear in \cite[Proposition 3.1(v)]{Tao}
+and \cite[Proposition 7]{Palasek}. Here we switch sources at a
+\emph{fixed scale} in response to obstacles in space.
+
+At a fixed scale, the number of unit cubes on which the velocity excess in
+\eqref{eq:epoch-bad} has a large integral is at most a polynomial in $A$. We call
+these cubes exceptional. Each supplies a
+vorticity concentration during its own interval of regularity.
+Starting near the point of interest, move to another exceptional cube
+whenever one obstructs a box to the right. Each move increases the
+first coordinate, so the last cube is at polynomial distance.
+The cost of reaching the near side of the box from this last cube is
+independent of the length of the box. In Section~\ref{sec:slab} we
+use \cite[Lemma 4.1]{Tao} with a weight whose exponent is convex in time and concave
+in space. The exponent is nonpositive at the far faces, so a
+single estimate reaches the observation time. All spatial scales used in this step are
+polynomial. This gives a single exponential lower bound for annular
+energy and, after summation, a double exponential upper bound for
+speed. The count uses a different argument. It locates a fixed amount of
+rescaled high-speed energy near each singular point at the earlier time and counts
+disjoint concentrations. It does not use the propagation of vorticity.
+
+\paragraph{What is not proved here.}
+The speed bounds assume that the critical norm is bounded. We construct no
+singular solution, and we do not show that classical solutions stay smooth
+for all time. The constants are not optimized, and we do not claim that two
+exponentials or the third power in the count are optimal. The statements about
+the integral of $|u|^3$ divided by a small positive power of a double
+logarithm concern an upper limit
+and not every late time. The local results concern interior points and say
+nothing about the flow at a wall.
+
+\section{From a velocity concentration to an interval of regularity}
+\label{sec:epoch}
+
+We use the unforced equations on $\mathbb R^3$ with viscosity one.
+The solutions under consideration are classical finite-energy solutions
+on $[-1,0]$, with the usual whole-space pressure up to a function of
+time. Write $\omega=\nabla\times u$. All constants in this section
+are independent of the total kinetic energy. Once a small absolute
+number $\mu>0$ is fixed, a polynomial bound means a bound by $C M^C$
+for $M\ge2$, with $C$ allowed to depend on $\mu$.
+The cubes below are the unit cubes centered at $k\in\mathbb Z^3$,
+taken half open to partition the space.
+
+\begin{proposition}\label{prop:epoch}
+For any sufficiently small fixed $\mu>0$ there are $0<a<a_0$ with the
+following property. Suppose
+\begin{equation}\label{eq:epoch-tail}
+ \int_{\{|u(-1)|>a\}} |u(x,-1)|^2\,dx\le M,\qquad M\ge2.
+\end{equation}
+There are $P=C M^C$, a time $s_*\in[-3/4,-1/2]$, and a set
+$\mathcal D$ of at most $P$ cubes with the following properties.
+\begin{enumerate}
+\item On $[s_*,0]$, at every point at distance at least $10$ from all
+cubes in $\mathcal D$,
+\begin{equation}\label{eq:epoch-good}
+ |u|\le\mu,\qquad |\nabla u|+|\nabla^2 u|\le P .
+\end{equation}
+\item For each cube in $\mathcal D$ with center $k$, there is an
+interval $I=[s_1,s_2]\subset[s_*+P^{-1},-P^{-1}]$ of length at least
+$P^{-1}$. On all of $\mathbb R^3\times I$ one has
+$|u|+|\nabla u|+|\nabla^2u|\le P$, and for every $s\in I$,
+\begin{equation}\label{eq:epoch-source}
+ \int_{B_P(k)}|\omega(x,s)|^2\,dx\ge P^{-1}.
+\end{equation}
+\end{enumerate}
+For $M\ge 2$ the same conclusions hold for a classical $u=v+w$ with $v$ a bounded
+mild solution of the unforced equations, that is, a bounded solution of their
+integral form with the heat semigroup, smooth on $(-1,0]$,
+$\|v\|_\infty\le a_0$, and
+\begin{equation}\label{eq:epoch-energy}
+ \sup_{-1<s\le0}\|w(s)\|_2^2+
+ \int_{-1}^0\|\nabla w(s)\|_2^2\,ds\le M .
+\end{equation}
+In particular, an $L^3$ bound $M$ on the initial slice suffices with
+a polynomial change of $P$.
+\end{proposition}
+
+\subsection{Separating a bounded velocity from a finite-energy field}
+
+We first give the reduction for any prescribed small background
+bound $a_0$. The bounded truncation used here is the case of two-forms on
+$\mathbb R^3$ with $p=2$ of Schiffer's truncation theorem
+\cite[Proposition~4.3]{Schiffer}. For smooth fields we give a short direct
+proof by averaging pullbacks.
+
+Let $f=u(-1)$, $H=\int_{\{|f|>a\}}|f|^2$ and
+$G=\{x:\mathcal M(|f|)(x)\le2a\}$, using the centered maximal function.
+By the $L^2$ maximal theorem on $|f|\mathbf 1_{\{|f|>a\}}$,
+$|G^c|\le C H/a^2$. The set $G$ is closed and nonempty.
+With $\rho(x)=\operatorname{dist}(x,G)$ let
+$\Phi_z(x)=x+\rho(x)z$ for $|z|<1/2$.
+Identify $f$ with its flux two-form, the contraction of Euclidean
+volume by $f$. This form is closed since $f$ is solenoidal.
+Define $f_{\rm low}$ by averaging the pullbacks of this form under $\Phi_z$
+over the ball of parameters, with normalized Lebesgue measure.
+They are closed in distributions. Indeed one may smooth $\rho$,
+apply commutation of exterior derivative and pullback, then pass to
+the limit locally by dominated convergence since the first derivatives
+are uniformly bounded and converge almost everywhere.
+On $G$, $\rho$ and its gradient vanish almost everywhere, so $f_{\rm low}=f$
+there. Elsewhere, the bounded minors of $D\Phi_z$ give
+\[
+ |f_{\rm low}(x)|\le C\rho(x)^{-3}
+       \int_{B_{\rho(x)/2}(x)}|f(y)|\,dy\le C a ,
+\]
+by comparison to the ball of radius $2\rho(x)$ centered at a nearest
+point of $G$. Consequently
+\[
+ \|f_{\rm low}\|_\infty\le C_{\rm tr} a,\qquad
+ \|f-f_{\rm low}\|_2^2\le C(H+a^2|G^c|)\le C H.
+\]
+
+We use a Calder\'on splitting into a small mild solution and a
+remainder controlled by energy, as discussed in
+\cite[Section~1.2.1, equation~(4)]{Popkin}. Here the energy cost
+depends only on the tail above one threshold.
+Write $S(t)=e^{t\Delta}$ and $\mathbb P$ for the solenoidal projection.
+The kernel of $S(t)\mathbb P\operatorname{div}$ has $L^p$ norm
+at most $C_p t^{-1/2-(3/2)(1-1/p)}$ for $1\le p\le\infty$.
+Indeed it consists of first derivatives of the heat kernel and
+third derivatives integrated in heat time from $t$ to infinity.
+Choose $a\le a_0/(4(1+C_{\rm tr}))$. The $L^1$ bound gives a
+contraction for the mild equation from $f_{\rm low}$ in an
+$L^\infty$ ball of radius $2\|f_{\rm low}\|_\infty\le a_0$ on
+the unit interval if $a_0$ is sufficiently small. The iterates also converge in
+$L^\infty_t L^2_x$ by the same kernel bound applied to their differences,
+since $f_{\rm low}\in L^2$. The resulting solution $v$ is smooth at positive
+elapsed times by heat smoothing. It is strongly continuous into
+$L^2$ at the initial time, by the integrable kernel bound and the
+strong continuity of $S$ there. Testing the equation for $w=u-v$
+against $w$, first away from $-1$, gives
+\[
+ \tfrac12\tfrac{d}{ds}\|w\|_2^2+\|\nabla w\|_2^2
+ =\int (w\cdot\nabla)w\cdot v
+ \le \tfrac12\|\nabla w\|_2^2+C\|v\|_\infty^2\|w\|_2^2 .
+\]
+Taking the initial time down to $-1$ and using Gronwall yields
+\eqref{eq:epoch-energy} with $C H$ on the right. If $\|f\|_3\le M$
+then $H\le M^3/a$. Thus it suffices to prove the assertion using
+\eqref{eq:epoch-energy} and a fixed sufficiently small background.
+In the rest of the proof take $\|v\|_\infty\le a_0$, where $a_0$
+will depend only on $\mu$.
+
+\subsection{Regular times and local excess}
+
+Suppose $-7/8\le s<0$ and $\|\nabla w(s)\|_2\le K$ with $K\ge2$.
+Then for $0<h\le c K^{-4}$, truncated at the end of the interval,
+\begin{align}
+ \|w(s+h)\|_6 + h^{1/4}\|w(s+h)\|_\infty &\le C K ,
+       \label{eq:epoch-smooth}\\
+ \|w(s+h)-w(s)\|_{L^3(B_2(k))} &\le C K^2 h^{1/4}.
+       \label{eq:epoch-continue}
+\end{align}
+For the first estimate take the supremum of the left side up to $h$,
+denoted by $X$. Sobolev and heat smoothing bound the free evolution
+by $C K$. The two factors of $w$ in the nonlinear term cost
+$C h^{1/4}X^2$. For the $L^6$ bound use the $L^3$ to $L^6$
+kernel estimate with singularity $(h-\sigma)^{-3/4}$. For the
+$L^\infty$ bound use the $L^6$ to $L^\infty$ estimate with the
+same singularity and the extra factor $\sigma^{-1/4}$ from one
+input, then multiply by $h^{1/4}$. The terms containing $v$ cost
+$C a_0 h^{1/2}X$ by the $L^1$ kernel estimate. Continuity gives
+\eqref{eq:epoch-smooth} for small $c$. For \eqref{eq:epoch-continue},
+the free difference costs $C h^{1/4}K$ by interpolation of
+$\|(S(h)-1)w(s)\|_2\le C h^{1/2} K$ with the $L^6$ bound.
+The quadratic term costs $C h^{1/2}K^2$ in $L^3$,
+and the mixed terms cost $C h^{1/2}a_0 K$ in $L^6$, which suffices
+on each fixed ball.
+
+For $0<d\le c K^{-4}$ with $s+d\le0$, the velocity and its
+first two spatial derivatives are bounded by $C_j d^{-(j+1)/2}$
+on $[s+d/2,s+d]$, $0\le j\le2$.
+Indeed \eqref{eq:epoch-smooth} gives a bound $C d^{-1/2}$ on
+$[s+d/4,s+d]$ and Lemma~\ref{lem:derivatives} of the appendix
+applies at radius $\sqrt d/4$.
+Here and below the radius times the speed is bounded by an absolute
+constant on the cylinder where we apply this estimate.
+In particular, choose a time $s\in[-3/4,-5/8]$ at which
+$\|\nabla w(s)\|_2\le C\sqrt M$ by \eqref{eq:epoch-energy}.
+Taking $d=c' M^{-2}$ and $s_*=s+3d/4$ gives uniform polynomial
+derivative bounds on $[s_*-\tau,s_*+\tau]$ with $\tau=d/4$.
+This interval is chosen before defining the exceptional cubes.
+
+Fix a sufficiently small absolute $b>0$, with $2b\le\mu$. Take
+$a_0\le b/(4(1+C_{\rm far}))$, where $C_{\rm far}$ is the absolute
+cutoff error constant in \eqref{eq:epoch-harmonic} below. Only after
+this choice do we fix the truncation level $a$ as above.
+For a threshold $\delta>0$ to be chosen, put a cube $Q$ in
+$\mathcal D$ exactly when
+\begin{equation}\label{eq:epoch-bad}
+ \int_{s_*}^0\int_Q (|u|-b)_+^3\ge\delta .
+\end{equation}
+The positive part is at most $|w|$. Interpolating $L^2$ and $L^6$
+in space and using Sobolev gives
+\[
+ \int_{-1}^0\int_{\mathbb R^3}|w|^{10/3}\le C M^{5/3}.
+\]
+Each exceptional cube costs at least $\delta^{10/9}$ in this
+integral by H\"older. In particular their number is polynomial for
+any inverse polynomial choice of $\delta$.
+
+\subsection{Bounds away from the exceptional cubes}
+
+First take $0<\rho<1/8$ with $\rho^2<\tau/4$, of size at least an
+inverse polynomial to be specified below. At a point $y$ at distance
+at least $6$ from $\mathcal D$ and a time $s_*+\rho^2\le s\le0$,
+split the pressure into the double Riesz transform of
+$u\otimes u$ restricted to $B_2(y)$ and the remaining term
+(compare \cite[(3.3)--(3.4)]{JS}).
+For the former, Calder\'on--Zygmund gives
+\[
+ \int_{s-\rho^2}^s\int_{\mathbb R^3}|p_{\rm near}|^{3/2}
+ \le C(\delta+b^3\rho^2)
+\]
+by \eqref{eq:epoch-bad} on the bounded number of cubes meeting the ball.
+The latter pressure, after subtracting its value at $y$, is bounded
+on $B_\rho(y)$ by
+\[
+ C\rho\int_{|x-y|>2}
+        |x-y|^{-4}|u(x,\cdot)|^2\,dx
+ \le C\rho(a_0^2+M).
+\]
+Thus on the backward cylinder of radius $\rho$, the integral of
+$|u|^3+|p-p_{\rm far}(y,\cdot)|^{3/2}$ divided by $\rho^2$
+is bounded by
+\[
+ C\big(\delta/\rho^2+b^3+\rho^{9/2}(a_0^2+M)^{3/2}\big).
+\]
+The time-dependent pressure normalization is immaterial.
+Choose $b$ small, then $\rho=c_1/M$ with $c_1$ sufficiently small
+that $\rho^2<\tau/4$ and the last term is small, and finally
+$\delta\le c\rho^2$. We use the smallness criterion from the
+partial regularity theory of Caffarelli, Kohn and Nirenberg
+\cite{CKN} in the precise form proved by Jia and \v Sver\'ak
+\cite[Theorem~2.1, (2.3)--(2.4)]{JS} with zero drift.
+Indeed, after scaling to the unit cylinder, both the cubic velocity
+integral and the $3/2$-power pressure integral are small. Smoothness
+gives suitability, also after subtracting a function of time from the
+pressure. Thus $|u|\le C/\rho$ on the half cylinder.
+Lemma~\ref{lem:derivatives} on this half cylinder gives
+$|\nabla^j u|\le C_j\rho^{-1-j}$ at its top center for $j=1,2$.
+The initial interval already covers the remaining times.
+Denote the resulting polynomial bound for the velocity and both
+derivatives by $D\ge2$. It is independent of any further decrease
+in $\delta$.
+
+We now obtain absolute smallness of the velocity.
+If $|u(y,s)|>2b$ at distance at least $10$ from $\mathcal D$,
+a nonnegative smooth spatial average with integral one, supported
+in $B_l(y)$ for $l=b/(10D)$, has component at least $19b/10$
+along $u(y,s)$ at time $s$. Its time derivative on $[s_*,0]$
+is bounded by a polynomial $D_1$ independent of $\delta$.
+In fact the local $L^2(B_1(y))$ norm of $u$ is at most
+$C(1+\sqrt M)$ and the pressure modulo constants has
+$L^1(B_1(y))$ norm at most $C(1+M+D^2)$ at each time.
+For the latter assertion use the local $L^\infty$ velocity
+bound $D$ on $B_2(y)$ and the $L^2$ Riesz transform estimate
+in the near term, and the preceding kernel difference estimate
+for the far term with radius one.
+Testing the equation against the averaging kernel therefore gives
+$D_1=C(1+M+D^2) l^{-5}$.
+The average stays above $3b/2$ on a one-sided interval in $[s_*,0]$
+of length at least $c b/D_1$. Jensen's inequality on the averaging
+kernel yields a contribution at least $c b^4 l^3/D_1$ to the
+integrated excess over $B_l(y)$ there. Decrease $\delta$ below
+a sufficiently small absolute multiple of this inverse polynomial.
+All cubes meeting the ball were nonexceptional, a contradiction.
+This proves \eqref{eq:epoch-good}.
+
+\subsection{Vorticity near an exceptional cube}
+
+Let $Q$ satisfy \eqref{eq:epoch-bad}, and let
+$E(s)=\int_Q(|u(s)|-b)_+^3$.
+For every measurable $J\subset[s_*,0]$,
+\[
+ \int_J E(s)\,ds\le C M^{3/2}|J|^{1/10}.
+\]
+Remove margins of length $m=c\delta^{10}M^{-15}$ at the two ends,
+with $c$ small enough to lose at most $\delta/4$ in the integral.
+The remaining times with $E(s)\ge\delta/4$ have measure at least
+$m$, by the same estimate with $c$ decreased as necessary.
+Select one such $s$ with $\|\nabla w(s)\|_2\le K=C(M/m)^{1/2}$.
+Choose $d\le\min(m/2,cK^{-4})$ an inverse polynomial small enough
+that $C K^2 d^{1/4}\le(\delta/4)^{1/3}/2$.
+Since $2a_0\le b/2$, \eqref{eq:epoch-continue} and the triangle
+inequality imply for $0\le h\le d$
+\[
+ \|(|u(s+h)|-b/2)_+\|_{L^3(Q)}
+ \ge \|(|u(s)|-b)_+\|_{L^3(Q)}
+       -\|w(s+h)-w(s)\|_{L^3(Q)}
+ \ge \tfrac12(\delta/4)^{1/3}.
+\]
+The interval $I=[s+d/2,s+d]$ has the asserted margins and the
+global derivative bounds.
+
+To remove the possible contribution from a nearly constant velocity,
+take $R\ge4$ and a smooth cutoff $\chi$ supported in $B_{2R}(k)$,
+equal to one on $B_R(k)$, with derivatives of order $j\le2$
+bounded by $C_jR^{-j}$. On $Q$ write
+\[
+ u=\nabla\times(-\Delta)^{-1}(\chi\omega)+e .
+\]
+Using $-\Delta u=\nabla\times\omega$ in $-\Delta(\chi u)$,
+all terms in the error contain derivatives of $\chi$ supported in
+the shell. Integrate by parts to put any derivative of $u$ onto
+the cutoff and Newton kernel. Each resulting kernel is bounded
+by $C R^{-3}$ there, so
+\begin{equation}\label{eq:epoch-harmonic}
+ \|e\|_{L^\infty(Q)}
+ \le C R^{-3}\int_{B_{2R}(k)\setminus B_R(k)}|u|
+ \le C_{\rm far}(a_0+M^{1/2}R^{-3/2}).
+\end{equation}
+With the stated choice of $a_0$, take $R$ polynomially large
+so this is at most $b/2$. The first term has $L^6$ norm at most
+$C\|\omega\|_{L^2(B_{2R}(k))}$ by Sobolev and Plancherel.
+It therefore controls the preceding local excess on $Q$.
+For this localized recovery of the velocity from the vorticity compare
+\cite[the lines before (3.47)]{Tao} and \cite[Lemma~3.2(B)]{CLM}.
+This proves \eqref{eq:epoch-source} after enlarging $P$ to
+dominate all polynomial bounds and reciprocal margins.
+\hfill$\square$
+
+\subsection{Transfer within the interval of regularity}
+
+For use with a spatial weight, we record a consequence of
+\cite[Proposition~4.3]{Tao}. For each exceptional cube with center $k$
+and associated interval $I$ of Proposition~\ref{prop:epoch}, there
+is an interval $I'\subset I$ of length at least $P^{-C}$ such that
+for every $y\in\mathbb R^3$, with $D=2+P+|y-k|$,
+\begin{equation}\label{eq:epoch-transfer}
+ \int_{B_1(y)}|\omega(x,s)|^2\,dx \ge \exp(-C D^C)
+ \qquad (s\in I').
+\end{equation}
+In particular if $y$ is at polynomial distance, the loss is a single
+exponential of a polynomial.
+
+Indeed take a time length $S=c P^{-2}$ with sufficiently small $c$,
+and let $I'$ be the last half of $I$. At any $s\in I'$ the function
+$z(t,x)=\omega(y+x,s-t)$ for $0\le t\le S$ satisfies
+\[
+ |(\partial_t+\Delta)z|
+ \le (C_0 S)^{-1}|z|+(C_0 S)^{-1/2}|\nabla z|
+\]
+for the absolute constant $C_0$ in that proposition, by the vorticity
+equation. Put $t_0=S/20000$, $r=100 D$ and $t_1=(t_0/D^2)^2$.
+This choice satisfies the condition $t_0<S/1000$ of
+\cite[Proposition~4.3]{Tao} and keeps the argument of the logarithm in its
+proof \cite[p.~35]{Tao} above $e$. It also satisfies the stricter condition
+$t_0<S/10000$ of
+\cite[Proposition~35]{BP} and \cite[Proposition~2.6.2]{BPop}
+with zero forcing. For a similar choice of times see \cite[p.~23, before (101)]{BP}
+and \cite[p.~23, before (204)]{BPop}.
+The first term on the right of the cited inequality is at most
+\[
+ C r^3 P^2 \exp(-r^2/(500t_0)).
+\]
+The left side is at least
+$(t_0/S) P^{-1}\exp(-D^2/(4t_0))$ by
+\eqref{eq:epoch-source}, since $B_P(k-y)\subset B_D(0)$.
+The second term on the right is bounded by
+\[
+ C t_0^{3/2}(e t_0/t_1)^{C r^2/t_0}
+ \left[
+ t_1^{-3/2}\int_{B_1(y)}|\omega(x,s)|^2\,dx
+   + C P^2 \exp(-1/(8t_1))
+ \right].
+\]
+Here we split the terminal Gaussian integral at radius one and
+used the global vorticity bound on $I$.
+With $P$ larger than an absolute constant, both errors are at most
+one quarter of the lower bound on the left, since
+$(D^2/t_0)\log(eD^4/t_0)=o((D^2/t_0)^2)$ as $D^2/t_0$ tends to infinity.
+Dividing out the remaining factor gives \eqref{eq:epoch-transfer}.
+\section{A one-sided estimate for the backward heat operator}\label{sec:slab}
+
+Write $x=(z,y)\in\mathbb R\times\mathbb R^2$, $L=\partial_t+\Delta$,
+and fix $q=10^{-4}$. Our time in this section runs backwards from the
+observation time. We use the general weighted inequality of
+\cite[Lemma 4.1]{Tao}, who credits the method of Escauriaza, Seregin and
+\v Sver\'ak for backward uniqueness \cite[p.~27]{Tao}, but choose a weight whose exponent has a negative spatial
+Hessian. An added energy identity compensates the resulting gradient term, and
+convexity in time pays for the cost of that identity.
+
+\begin{lemma}\label{lem:slab}
+There are absolute constants $C$ and $b>0$ with the following property.
+Let $1/2\le S\le 1$, $P\ge 1$, $\alpha\ge 100(1+P^2)$ and
+\[
+ D_\alpha=\{1<z<4\alpha/q,\quad |y|<4\alpha^2/q\}.
+\]
+Let $v$ be a smooth vector field on $[0,S]\times\overline{D_\alpha}$ satisfying
+\[
+ |Lv|\le b|\nabla v|+P|v|,\qquad
+ |v|+|\nabla v|\le P .
+\]
+For $0<m\le S$, $d\ge 4$ with $md\ge 20$ and $d\le m\alpha/4$,
+write $B=B_1((d,0))$. Then
+\begin{equation}\label{eq:slab}
+ \int_0^{S-m}\int_B |v|^2
+ \le C\alpha^{10} e^{-\alpha md/4}
+      +C e^{C\alpha^2}\int_{D_\alpha}|v(0)|^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $h(t)=(S-t)+(S-t)^2$ and
+\[
+ g=\alpha h(t)z-qz^2-q\alpha^{-2}|y|^2,\quad
+ F=g_t-\Delta g-|\nabla g|^2,\qquad W=\alpha z+\alpha^2 h.
+\]
+Direct computation gives
+\begin{align*}
+ F&=\alpha h'z+2q+4q\alpha^{-2}
+       -(\alpha h-2qz)^2-4q^2\alpha^{-4}|y|^2,\\
+ LF&=2\alpha z-2\alpha^2hh'+4q\alpha h'z-8q^2-16q^2\alpha^{-4}.
+\end{align*}
+In the box $|F|\le 6 W$ and $LF\ge 1.9 W$.
+Indeed $-3\le h'\le-1$, $0\le h\le 2$,
+$8q^2z^2\le 32q\alpha z$ and $4q^2\alpha^{-4}|y|^2\le 64$,
+where $\alpha z\ge100$.
+
+For $w$ compactly supported in space in this box put
+\[
+ E(t)=\int\big(|\nabla w|^2+(F/2+4q)|w|^2\big)e^g .
+\]
+The cited inequality for $E-4q\int|w|^2e^g$ gives the lower bound
+$\int((LF)|w|^2/2 +2D^2 g(\nabla w,\nabla w)-|Lw|^2/2)e^g$
+for its derivative. Add $4q$ times the identity
+\[
+ \frac{d}{dt}\int |w|^2 e^g
+   =\int\big(2|\nabla w|^2+F|w|^2+2w\cdot Lw\big)e^g,
+\]
+obtained by integration by parts. Since $D^2g\ge-2qI$, the Hessian term
+costs at most $4q|\nabla w|^2$. The identity just added returns
+$8q|\nabla w|^2$, so $4q|\nabla w|^2$ remains, although $g$ is
+concave in space. Young's inequality yields
+\[
+ E'(t)\ge\int \big(4q|\nabla w|^2+\tfrac12 W |w|^2-|Lw|^2\big)e^g .
+\]
+
+Take $w=\chi v$, where the spatial cutoff is a product of smooth
+cutoffs, zero near the boundary, equal to one on
+$2\le z\le 3\alpha/q$, $|y|\le 2\alpha^2/q$, with derivatives of
+orders one and two bounded by absolute constants. On the support of
+these derivatives, either $z\le 2$, $z\ge 3\alpha/q$ or
+$|y|\ge 2\alpha^2/q$. In the first case $g\le4\alpha$, in the second
+$g\le0$, and in the third $g\le0$ by maximizing $\alpha hz-qz^2$.
+Writing $\chi\nabla v=\nabla w-v\nabla\chi$ gives
+\[
+ |Lw|^2\le 3b^2|\nabla w|^2+3P^2|w|^2+
+ C P^2{\bf1}_{\operatorname{supp}\nabla\chi\,\cup\,\operatorname{supp}\Delta\chi}.
+\]
+Choose $3b^2\le 2q$. Absorb the first two terms, since $W\ge\alpha$.
+At $t=S$ we have $g\le0$ and $F\le0$, so $E(S)\le C P^2 |D_\alpha|$.
+At $t=0$ the gradient term in $-E(0)$ can be discarded and
+$|F|e^g\le C e^{C\alpha^2}$. Integration therefore gives
+\[
+ \int_0^S\int W |w|^2 e^g
+ \le C\alpha^{10}e^{4\alpha}+
+      C e^{C\alpha^2}\int_{D_\alpha}|v(0)|^2.
+\]
+On the indicated ball and time interval, $\chi=1$ and
+$g\ge \alpha m(d-1)-q(d+1)^2-q\alpha^{-2}\ge\alpha md/2$.
+Using $md\ge20$ proves the estimate.
+\end{proof}
+
+The transverse scale is quadratic in $\alpha$ so that the exponent of the weight is
+nonpositive on the transverse cutoff without incurring an unbounded contribution
+from the transverse derivatives in $F$. No assumption is made outside
+the box. In particular, other regions of large velocity at the same
+distance from the original point play no role.
+\section{Finding a regular box and reaching the observation time}\label{sec:box}
+
+Fix $\mu>0$ small enough for Proposition~\ref{prop:epoch} and smaller
+than the coefficient $b$ of Lemma~\ref{lem:slab}. Use its associated
+$a$ from \eqref{eq:epoch-tail}, taken small enough also for
+Section~\ref{sec:count}, throughout. The pressure is absent from
+the vorticity equation, which is why we transfer vorticity first.
+
+\begin{proposition}\label{prop:one}
+Let $u$ be a classical solution on $\mathbb R^3\times[-1,0]$ as in
+Section~\ref{sec:epoch}. Suppose \eqref{eq:epoch-tail} holds
+and $|u(0,0)|>\mu$.
+There is an absolute $C$ such that, with $K=M^C$,
+\[
+ \int_{1<|x|<K}|u(x,0)|^2\,dx\ge e^{-K}.
+\]
+In fact the energy bound holds on a compact subset of that annulus
+where $|u|+|\nabla u|$ at time zero is at most $K$.
+\end{proposition}
+
+\begin{proof}
+Use $P,\mathcal D,s_*$ from Proposition~\ref{prop:epoch}, enlarging
+$P$ by an absolute factor as needed. Write $e_1$ for the first unit
+coordinate vector. Put $m=1/P$, $d=40P$. We shall choose $\alpha$
+a sufficiently large fixed power of $P$, in particular
+$\alpha\ge 100(1+(10P)^2)$ and $d\le m\alpha/4$.
+
+Some exceptional cube has center $k_0$ within $12$ of zero, since
+otherwise \eqref{eq:epoch-good} contradicts the hypothesis.
+From the current center $k$ consider the translated closed box
+\[
+ \mathcal B(k)= k+40e_1+\overline{D_\alpha}.
+\]
+If an exceptional cube comes within distance $20$ of this box,
+move to that cube's center. Each move increases the first coordinate
+by at least $19$, and the displacement is at most $C\alpha^2$.
+There are at most $P$ exceptional cubes. Hence this procedure ends
+at a center $k$ for which $\mathcal B(k)$ is at distance at least
+$20$ from every exceptional cube. The whole unit neighborhood of
+the box lies in
+\[
+                 1<|x|< C P\alpha^2 .
+\]
+The strict increase in one coordinate prevents a return to any
+previous cube. This is where we use a box on one side of the source.
+Seeking a regular concentric annulus with a large ratio of radii by
+the analogous procedure could multiply the radius at each move.
+
+Apply \eqref{eq:epoch-transfer} at this last cube with
+$y_0=k+(40+d)e_1$. The distance from its center to $y_0$ is $40+d$,
+independent of $\alpha$. Hence for an absolute $C_1$,
+\begin{equation}\label{eq:lowerbox}
+ \int_{s_*+m}^0\int_{B_1(y_0)}|\omega|^2\ge e^{-P^{C_1}} .
+\end{equation}
+Indeed the interval $I'$ there has length at least an inverse
+polynomial and lies inside $[s_*+m,0]$.
+
+In the variables of Lemma~\ref{lem:slab} set $S=-s_*$,
+$v(t,x)=\omega(k+40e_1+x,-t)$. By \eqref{eq:epoch-good} and
+$\partial_s\omega-\Delta\omega=-(u\cdot\nabla)\omega+
+(\omega\cdot\nabla)u$, the hypotheses hold with $10P$ in place of
+$P$. The left hand side of \eqref{eq:slab} equals that of
+\eqref{eq:lowerbox}. Choose the power defining $\alpha$ so large
+that $C\alpha^{10}e^{-\alpha md/4}\le e^{-P^{C_1}}/2$.
+The choice is uniform over the finite set of possible last cubes,
+since \eqref{eq:lowerbox} has no dependence on $\alpha$.
+It follows that
+\[
+              \int_{\mathcal B(k)}|\omega(0)|^2\ge e^{-C\alpha^2}.
+\]
+Choose a smooth cutoff $\chi$ equal to one on this box and supported
+in its unit neighborhood, with bounded gradient. Integration by parts
+gives
+\[
+ \int\chi^2|\omega(0)|^2
+   =\int u(0)\cdot \nabla\times(\chi^2\omega(0))
+   \le C P\alpha^{5/2}\|u(0)\|_{L^2(\operatorname{supp}\chi)}
+\]
+by \eqref{eq:epoch-good} and the box volume. All polynomial factors
+are absorbed by increasing the absolute exponent in $K$.
+\end{proof}
+
+\begin{corollary}\label{cor:persist}
+Let $u$ be a classical whole-space solution on $[0,T)$ with finite
+first singular time $T>0$, and let $x_0$ be a singular point at $T$.
+With the absolute constant $a>0$ fixed at the beginning of this section, set
+\[
+ H(r)=r^{-1}\int_{\{|u(T-r^2)|>a/(2r)\}} |u(x,T-r^2)|^2\,dx,
+ \qquad K=(2+H(r))^C .
+\]
+For an absolute $C$ and every $0<r\le\sqrt T$,
+\[
+ \int_{\{r/2<|x-x_0|<Kr\}} |u(x,t)|^2\,dx
+           \ge r e^{-K}\qquad (T-r^2/K\le t\le T).
+\]
+At $t=T$, $u(\cdot,T)$ is the weak $L^2$ limit of $u(\cdot,t)$ as $t\uparrow T$,
+which exists.
+\end{corollary}
+
+\begin{proof}
+Normalize $r=1$, $T=0$ and $x_0=0$ by parabolic scaling. In these
+variables run the exceptional cube construction on $[-1,0)$
+with threshold $a$ and $M=2+H(1)$. Every assertion of
+Proposition~\ref{prop:epoch} up to but excluding time zero follows
+by the same proof: all integrals are bounded on the open interval,
+the margin for choosing the source lies strictly inside it and the
+estimates for good cubes can be taken up to each earlier time.
+There must be an exceptional cube within distance $12$ of the
+origin, because otherwise the velocity stays bounded near the point
+up to zero. Take $P\ge4$ and choose the last cube and box once
+as above. For any
+$-\tfrac1{4P}\le t'<0$ apply the slab argument to
+$v(t,x)=\omega(k+40e_1+x,t'-t)$ with $S=t'-s_*$.
+Here $S\ge1/2$ by the construction $s_*=s+3d_0/4$ in the proof of
+Proposition~\ref{prop:epoch}, where $s\le-5/8$ and the duration $d_0$
+can be taken at most $1/16$. The source interval ends before $t'$
+and retains the same lower margin from $s_*$. All constants are unchanged.
+The energy bound gives a uniform $L^2$ bound. Testing the equation
+against smooth compactly supported solenoidal fields gives Lipschitz
+scalar pairings up to time zero, since the pressure drops out and
+the nonlinearity is tested against a bounded gradient. By density
+in solenoidal $L^2$ this defines a unique weak trace. Since all the
+velocities are orthogonal to gradients, convergence against solenoidal test
+fields determines the full weak $L^2$ limit.
+On a neighborhood of the fixed compact support of $\chi$, the
+velocity is uniformly bounded and spatially Lipschitz. As $t'\uparrow0$
+a subsequence therefore converges uniformly on this support by
+Arzel\`a--Ascoli, and its limit agrees almost everywhere with the trace.
+Thus the lower bound persists at zero. Undoing the scaling multiplies
+the kinetic energy integral by $r$.
+\end{proof}
+\section{Summing the concentrations}\label{sec:sum}
+
+We sum the lower bounds over disjoint annuli, as at the end of
+\cite[Section~5, p.~41]{Tao}.
+
+\begin{theorem}\label{thm:regular}
+Let $u$ be a classical solution of the unforced three-dimensional
+Navier--Stokes equations on $\mathbb R^3$ with viscosity one on $[0,T]$.
+Suppose $\sup_{0\le t\le T}\|u(t)\|_3\le A$, $A\ge 2$.
+Then for each integer $j\ge 0$,
+\[
+ \sup_{0<t\le T}t^{(1+j)/2}\|\nabla^j u(t)\|_\infty
+       \le \exp\exp(C_j A^{C_j}),
+\]
+where the constant $C_j$ depends only on $j$.
+\end{theorem}
+\begin{proof}
+Fix $(x,t)$ and let $U=|u(x,t)|$. For $0<r\le\sqrt t$
+the rescaled field $v(y,s)=r u(x+ry,t+r^2s)$ has
+$\|v(-1)\|_3\le A$, so that \eqref{eq:epoch-tail} holds with
+$M=2+A^3/a$. Choose $K=M^C\ge 2$ as in Proposition~\ref{prop:one}.
+Whenever $rU>\mu$, scaling its conclusion back and applying
+H\"older gives
+\[
+ \int_{r<|z-x|<Kr}|u(z,t)|^3\,dz
+ \ge c K^{-3/2}e^{-3K/2}.
+\]
+Indeed the integral of the square is at least $re^{-K}$, and the
+volume of the annulus is at most $C(Kr)^3$. The radii
+$r_i=\sqrt t\,(2K)^{-i}$, $i=0,1,\ldots$, give pairwise disjoint
+annuli. At most $C A^3 K^{3/2}e^{3K/2}$ of them can satisfy
+$r_i U>\mu$. Consequently
+\[
+ \log^+(\sqrt t\,U/\mu)
+ \le C(1+A^3 K^{3/2}e^{3K/2})\log(2K).
+\]
+This proves the bound for $j=0$. Write $B\ge2$ for its right hand
+side in the theorem. On each backward cylinder about $(x,t)$ of
+radius $\sqrt t/(2B)$ the speed is at most $2B/\sqrt t$.
+Apply Lemma~\ref{lem:derivatives} on that cylinder for the higher derivatives.
+\end{proof}
+
+More generally, suppose at $(x,t)$ we have $N$ radii satisfying
+$r|u(x,t)|>\mu$ and \eqref{eq:epoch-tail} after rescaling, with the
+same $M$ and disjoint annuli $(r,Kr)$. The same argument gives
+$N\le C K^{3/2} e^{3K/2}\|u(t)\|_3^3$.
+
+\begin{corollary}\label{cor:orlicz}
+Let $u$ be a classical solution on $[0,T)$ with finite first
+singular time $T>0$. Write
+$\Lambda(s)=\log\log(e^e+s)$ for $s\ge0$. There are absolute constants
+$\theta,\beta>0$ such that
+\[
+ \limsup_{t\uparrow T}\frac{1}{\Lambda((T-t)^{-1})^\beta}
+ \int_{\mathbb R^3}\frac{|u(x,t)|^3}{\Lambda(|u(x,t)|)^\theta}\,dx
+       =\infty .
+\]
+\end{corollary}
+\begin{proof}
+Fix $t\in[T/2,T)$ and write $A(t)=2+\sup_{0\le s\le t}\|u(s)\|_3$.
+Let $J(t)$ be one plus the running supremum of the displayed
+integral without the time factor. Theorem~\ref{thm:regular} on
+$[0,t]$ implies
+\[
+ \sup_{T/2\le s\le t}\Lambda(\|u(s)\|_\infty)
+        \le C_T A(t)^D
+\]
+for an absolute $D\ge1$. Bounding the first half of the interval
+by smoothness, we find
+$A(t)^3\le C_{u,T} J(t) A(t)^{D\theta}$
+for $0<\theta\le1$. Suppose the asserted limsup is finite.
+Then $J(t)\le C_{u,T}\Lambda((T-t)^{-1})^\beta$ by monotonicity
+of the time factor, and
+\[
+ \Lambda(\|u(t)\|_\infty)\le
+ C_{u,T}\Lambda((T-t)^{-1})^{D\beta/(3-D\theta)}
+\]
+when $D\theta<3$. Choose $\theta=\beta=1/(2D)$.
+The exponent is strictly less than one, which contradicts
+$\|u(t)\|_\infty\ge c(T-t)^{-1/2}$. The latter follows by restarting
+the bounded mild solution at $t$ for time
+$c\|u(t)\|_\infty^{-2}$ using the $L^1$ kernel bound of
+Section~\ref{sec:epoch}. On this interval it agrees with the classical
+solution by uniqueness and prevents breakdown in the interior.
+\end{proof}
+
+\begin{corollary}\label{cor:density}
+Let $u$ be a classical solution on $[0,T)$ with finite first singular
+time $T>0$ and let $x_0$ be a singular point at $T$. With
+$H$ as in Corollary~\ref{cor:persist}, assume for some $0<r_0<\sqrt T$
+and $0\le L<\infty$ that
+\[
+ \liminf_{\rho\downarrow0}
+ \frac{\int_\rho^{r_0}{\bf1}_{\{H(r)\le L\}}\,dr/r}
+      {\log(r_0/\rho)}>0 .
+\]
+This is positive lower logarithmic density. For every fixed neighborhood $B$
+of $x_0$ and all $t<T$ sufficiently close to $T$,
+\[
+ \int_B|u(x,t)|^3\,dx\ge c\log(1/(T-t)),
+\]
+where $c>0$ can depend on $L$ and the lower density.
+\end{corollary}
+\begin{proof}
+Put $K=(2+L)^C$ as in Corollary~\ref{cor:persist}. Take $r_1\le r_0$
+so small that $B_{Kr_1}(x_0)\subset B$. Among radii in
+$[\sqrt{K(T-t)},r_1]$ with $H(r)\le L$ choose a maximal subset
+whose logarithms are separated by $\log(4K)$. Intervals of radius
+$\log(4K)$ about these logarithms cover the good logarithms,
+so the cardinality is at least $c_L\log(1/(T-t))$ at late times,
+with dependence also on the density. Each selected radius supplies a
+disjoint annulus carrying a fixed positive integral of $|u(t)|^3$ by
+Corollary~\ref{cor:persist} and H\"older, as above.
+\end{proof}
+\section{An interior estimate}\label{sec:local}
+
+We give a local form of Theorem~\ref{thm:regular}.
+It requires neither pressure control nor boundary data.
+Compare the triple exponential bound in
+\cite[Theorem~1]{BarkerLocal}. We keep the vorticity argument
+inside the original region, using only a spatial extension of
+the velocity on a single time slice. Wolf \cite[(3.3), (4.8)]{Wolf}
+separates a harmonic pressure and obtains an equation for the residual
+velocity. We use the time primitive described by Chamorro,
+Lemari\'e-Rieusset and Mayoufi \cite[Section~2 and Lemma~3.2(A)]{CLM},
+who credit Wolf for the harmonic correction.
+For local smoothing without pressure control see Kwon \cite{Kwon} and
+\cite[Remark~3]{BarkerLocal}. The proof below does not use these results. We quantify the harmonic
+correction on the expanding ball and work with the original vorticity.
+
+\begin{theorem}\label{thm:local}
+Let $(u,p)$ be a smooth solution of the unforced equations on a
+neighborhood of $\overline B_4\times[-4,0]$. Suppose
+\[
+ \|u\|_{L^\infty_t L^3_x(B_4\times[-4,0])}\le A,\qquad A\ge2 .
+\]
+Then
+\[
+ \|u\|_{L^\infty(B_1\times[-1,0])}\le \exp\exp(C A^C)
+\]
+with an absolute constant $C$. No bound on the pressure is assumed.
+Equivalently, at any radius $r>0$, the same bound holds for $r$
+times the speed on $B_r(x)\times[s-r^2,s]$ under the corresponding
+hypothesis on $B_{4r}(x)\times[s-4r^2,s]$.
+\end{theorem}
+
+\begin{proof}
+Fix an observation point $(x,t)\in B_1\times[-1,0]$.
+At any scale $r=1/R$ with $R\ge100$ use the variables
+\[
+ U(y,s)=r u(x+ry,t+r^2s),\qquad
+ \Pi(y,s)=r^2 p(x+ry,t+r^2s).
+\]
+On $B_{2R}\times[-1,0]$ we have $\|U\|_{L^\infty L^3}\le A$.
+All polynomial bounds in this proof are in $A$ alone. We can and
+will require $R$ to exceed a fixed polynomial in $A$ specified by
+the sizes of the regions used below.
+
+\paragraph{Pressure and a heat evolution.}
+Write $\Pi=\Pi_0+\Pi_h$ where $\Pi_0$ is the double Riesz transform
+of the tensor $U\otimes U$ restricted to $B_{2R}$ and extended
+by zero. Then $\|\Pi_0\|_{L^\infty L^{3/2}}\le C A^2$ and $\Pi_h$
+is harmonic in space on $B_{2R}$. Instead of estimating this
+pressure we integrate its gradient. Put
+\[
+ b(y,s)=\int_{-1}^s\nabla\Pi_h(y,\sigma)\,d\sigma,\qquad V=U+b .
+\]
+Each $b(\cdot,s)$ is harmonic, solenoidal and curl-free. On $B_R$,
+\begin{equation}\label{eq:local-harm}
+ \|b\|_\infty+R\|\nabla b\|_\infty
+ \le C(A/R+A^2/R^3).
+\end{equation}
+To prove this, write
+\[
+ b(s)= U(-1)-U(s)+
+ \int_{-1}^s\big(\Delta U-\operatorname{div}(U\otimes U)
+                          -\nabla\Pi_0\big)\,d\sigma .
+\]
+Average on a ball of radius $R/2$ at each point in $B_R$ with a smooth
+radial nonnegative kernel of integral one. The average of the left side
+equals its value there. The $L^{3/2}$ norms of the kernel and its
+Laplacian cost $C/R$ and $C/R^3$, respectively, and the $L^3$ norm
+of its gradient costs $C/R^3$. Differentiating the averaging kernel
+once more gives the gradient estimate. Thus for $R\ge A$,
+$\|V\|_{L^\infty L^3(B_R)}\le C A$. On this ball we have
+\begin{equation}\label{eq:local-corrected}
+ \partial_s V-\Delta V=-\operatorname{div}(U\otimes U)-\nabla\Pi_0 .
+\end{equation}
+In particular $V$ solves the perturbed system
+\cite[(2.1)]{JS} with drift $-b$ and pressure $\Pi_0+|b|^2/2$,
+because $(b\cdot\nabla)b=\nabla(|b|^2/2)$. Smoothness gives the
+corresponding local energy equality. On any backward cylinder of
+radius $\rho\le1$ inside this region, the scaled $L^6$ norm of
+the drift is bounded by $C\rho A/R$. Thus for $R\ge C A$
+we may apply \cite[Theorem~2.1, (2.3)--(2.4)]{JS} whenever
+\begin{equation}\label{eq:local-small}
+ \rho^{-2}\iint_{Q_\rho}
+ \big(|V|^3+\big|\Pi_0+|b|^2/2\big|^{3/2}\big)\le\varepsilon_* ,
+\end{equation}
+where $\varepsilon_*$ is an absolute small constant. It gives
+$|V|+|U|\le C/\rho$ on the half cylinder. We use this twice below.
+
+As in \cite[(3.8)--(3.13)]{Tao}, we subtract a free heat evolution and
+control the remainder by its energy.
+Here we first extend $f=U(\cdot,-1)$ from $B_R$ by setting
+\[
+ f_{\rm ext}(y)=\nabla\times\left[
+ \zeta(y/R)\int_0^1\lambda f(\lambda y)\times y\,d\lambda
+ \right]
+\]
+with $\zeta$ smooth, supported in $B_2$ and one on $B_1$.
+This uses the values of $f$ in $B_{2R}$, and $f_{\rm ext}=f$ in $B_R$.
+The curl of the integral equals $f$ by integrating the derivative
+of $\lambda^2 f(\lambda y)$. The term with a derivative on $\zeta$
+costs at most $C\int_0^1\lambda\lambda^{-1}A\,d\lambda$ in $L^3$
+by Minkowski. Thus $e(s)=e^{(s+1)\Delta} f_{\rm ext}$ is solenoidal,
+with $\|e(s)\|_3\le C A$ and $\|e(s)\|_6\le C A(1+s)^{-1/4}$.
+Set $w=V-e$ in $B_R$, so $w(-1)=0$ there.
+
+\paragraph{An estimate independent of the size of the ball.}
+Let $\chi$ be a smooth cutoff in $B_R$, equal to one on $B_{3R/4}$,
+with $|\nabla^j\chi|\le C_j R^{-j}$ for $j=1,2$. Then
+\begin{equation}\label{eq:local-energy}
+ \sup_s\|\chi w(s)\|_2^2+
+ \int_{-1}^0\|\chi\nabla w\|_2^2\,ds\le C(1+A)^4.
+\end{equation}
+In fact, test the equation for $w$ by $\chi^2 w$. The Laplacian
+cutoff term costs $C R^{-2}\|w\|_{L^2(B_R)}^2\le C A^2/R$ per
+unit time. In the convection term integrate by parts to put the
+derivative on $\chi^2 w$, and split the advected field $U=w+e-b$.
+The part $U\cdot\nabla w\cdot w$ reduces to a cutoff term since
+$\nabla\cdot U=0$. All convective cutoff terms and the $\Pi_0$
+term cost $C A^3/R$ per unit time by spatial H\"older.
+The remaining convection term is bounded by
+\[
+ C A(\|e\|_6+\|b\|_{L^6(B_R)})\|\chi\nabla w\|_2
+ \le \tfrac12\|\chi\nabla w\|_2^2+C A^4(1+s)^{-1/2}.
+\]
+Here $\|b\|_{L^6(B_R)}\le C A/\sqrt R$ by \eqref{eq:local-harm}.
+This proves \eqref{eq:local-energy} by integration from $-1$.
+
+\paragraph{Intervals of regularity on the inner ball.}
+We detail the replacements for the whole-space proof of
+Proposition~\ref{prop:epoch}. For any $s\ge-7/8$ with
+$\|\chi\nabla w(s)\|_2\le K$, Sobolev applied to $\chi w$
+and the heat bounds give
+\[
+ \|V(s)\|_{L^6(B_{3R/4})}+\|U(s)\|_{L^6(B_{3R/4})}\le C(K+A).
+\]
+We show that
+\begin{equation}\label{eq:local-smooth}
+ |\nabla^j U(y,s+h)|\le C_j h^{-(1+j)/2}
+ \quad\text{for } |y|<R/2,\quad
+ 0<h<c(K+A)^{-C},\quad s+h\le0,\quad 0\le j\le2 .
+\end{equation}
+This is a local initial smoothing argument in the spirit of
+\cite[Corollary~1]{BarkerLocal}. Denote $\sqrt h$ by $\rho$ and
+take $l=L\rho\le1$ with $L\ge8$ to be chosen. Testing
+\eqref{eq:local-corrected} with $V$ times a cutoff supported in
+$B_{2l}(y)$ and equal to one in $B_l(y)$ yields the estimate
+\begin{align*}
+ &\sup_{s\le\sigma\le s+h}\int_{B_l(y)} |V(\sigma)|^2
+   +\int_s^{s+h}\int_{B_l(y)}|\nabla V|^2\\
+ &\hspace{15mm}\le C\big((K+A)^2 l^2+(A^2+A^3)h/l+A^3h\big).
+\end{align*}
+Indeed the first term uses the initial $L^6$ bound. Cutoff derivatives
+of orders one and two cost $C/l$ and $C/l^2$. The pressure and
+convection cutoff terms are controlled by $C A^3 h/l$ and the
+Laplacian term by $C A^2 h/l$ using the ball volume.
+For the convection write
+$(U\cdot\nabla)U=(U\cdot\nabla)V-(U\cdot\nabla)b$.
+The latter contributes at most $C A^3h$ by \eqref{eq:local-harm}
+and spatial H\"older. Choose $L$ sufficiently large polynomial in $A$
+and then $\rho$ sufficiently small by inverse powers of $K+A$.
+The right side is at most $\varepsilon\rho$ with
+$\varepsilon>0$ as small as desired.
+
+Spatial interpolation on $B_l(y)$ and H\"older in time give
+\[
+ \int_s^{s+h}\int_{B_l(y)}|V|^3
+ \le C h^{1/4}(\varepsilon\rho)^{3/2}
+       (1+h/l^2)^{3/4}
+ \le C\varepsilon^{3/2}\rho^2 .
+\]
+For $U$ the extra integral is at most $C(A/R)^3 l^3 h$,
+also at most $\varepsilon^{3/2}\rho^2$ by decreasing $\rho$.
+Use Calder\'on--Zygmund on the part of $\Pi_0$ from $B_l(y)$.
+On $B_\rho(y)$ the remaining part is bounded pointwise by
+$C A^2 l^{-2}$ by the $L^3$ norm of the far kernel and the
+$L^{3/2}$ norm of the product. Its contribution to
+\eqref{eq:local-small} is at most $C A^3/L^3$.
+The $|b|^2/2$ contribution is at most $C(A/R)^3\rho^3$.
+These choices ensure \eqref{eq:local-small} at $(y,s+h)$.
+Applying Lemma~\ref{lem:derivatives} to $U$ on the resulting half
+cylinder gives \eqref{eq:local-smooth}.
+
+By \eqref{eq:local-energy} choose $s\in[-3/4,-5/8]$ with $K$
+polynomial. As in Section~\ref{sec:epoch} this gives an initial
+regular interval $[s_*-\tau,s_*+\tau]$ of inverse polynomial length.
+
+\paragraph{Exceptional cubes and small velocity.}
+Among unit lattice cubes contained in $B_{R/2}$ mark those where
+$\int_{s_*}^0\int_Q |U|^3\ge\delta$. Their number is at most
+$A^3/\delta$. For $|y|<R/3$ at distance at least six from the marked
+cubes, use the proof of \eqref{eq:epoch-good} on a cylinder of
+radius $\rho$ with $\rho^2<\tau/4$ after the initial regular interval.
+In detail, the contribution of the pressure from $B_2(y)$ to the
+scaled integral is at most $C\delta/\rho^2$. The part of
+$\Pi_0$ from outside $B_2(y)$ is bounded by $C A^2$ on $B_1(y)$.
+Using $V=U+b$, the left side of \eqref{eq:local-small} is thus
+at most $C(\delta/\rho^2+A^3\rho^3)$.
+Take $\rho$ inverse polynomial and then $\delta\le c\rho^2$.
+As before, this gives polynomial bounds on $U$ and its first two
+spatial derivatives, independent of any further decrease of $\delta$.
+
+For $l<1/4$ let $V_l$ be the convolution of $V$ in space with
+a smooth nonnegative averaging kernel of radius $l$ and integral one.
+For $|y|<R/3$ and all $s,s+h\in[-7/8,0]$, testing
+\eqref{eq:local-corrected} gives
+\begin{equation}\label{eq:local-average}
+ |V_l(y,s+h)-V_l(y,s)|
+    \le C(1+A)^2 l^{-3}|h|.
+\end{equation}
+Indeed the Laplacian of the kernel has $L^{3/2}$ norm $O(l^{-3})$
+and its gradient has $L^3$ norm $O(l^{-3})$. Pair these with $V$
+and with $U\otimes U,\Pi_0$ respectively.
+Take $R$ large enough that $\|b\|_\infty\le\mu/16$.
+If $|U|>\mu$ at a site
+in $B_{R/4}$ at distance at least ten from the marked cubes,
+take $l$ inverse polynomial small enough that $|V_l|$ has size
+at least $3\mu/4$ there. It stays above $\mu/2$ on an inverse
+polynomial interval on one side of that time in $[s_*,0]$.
+The same average of $U$ then exceeds $\mu/4$ in magnitude. Jensen's
+inequality contradicts the choice of unmarked cubes once
+$\delta$ is a sufficiently small inverse polynomial. This proves
+the required smallness on $[s_*,0]$.
+
+\paragraph{Vorticity from a marked cube.}
+For a marked cube in $B_{R/4}$ the function
+$s\mapsto \int_Q |U(s)|^3$ is at most $A^3$. Delete margins of
+length $\delta/(8A^3)$ from the two ends of $[s_*,0]$.
+The remaining times at which this function is at least $\delta/4$
+have measure at least $\delta/(2A^3)$. Select such an $s$ with $K$
+polynomial using \eqref{eq:local-energy}. On $B_2(k)$, for $k$ the
+center of the cube, the $L^2$ norm of $\nabla V(s)$ is polynomial,
+and the $L^6$ bound above holds. Thus
+\[
+ \|V_l(s)-V(s)\|_{L^3(Q)}\le C l^{1/2}(1+A+K)
+\]
+by the $L^2$ translation estimate and interpolation with $L^6$.
+Put $\gamma=(\delta/4)^{1/3}$. Choose $l$ inverse polynomial so the
+right side is at most $\gamma/8$ and require $R$ large enough that
+$\|b\|_\infty\le\gamma/8$. Then $\|V_l(s)\|_{L^3(Q)}\ge3\gamma/4$.
+By \eqref{eq:local-average} the mollified norm stays at least
+$\gamma/2$ on a forward interval of inverse polynomial length, chosen
+inside the smoothing time and half the available margin.
+On this interval we first estimate $U_l=V_l-b_l$ on $Q$ and then pass to
+$B_2(k)$. Since $l<1/4$,
+\[
+ \|U\|_{L^3(B_2(k))}\ge\|U_l\|_{L^3(Q)}
+ \ge\|V_l\|_{L^3(Q)}-\|b_l\|_{L^3(Q)}
+ \ge 3\gamma/8\ge\gamma/4 .
+\]
+On the last half of this interval we have polynomial derivative
+bounds throughout $B_{R/2}$. The cutoff argument in
+\eqref{eq:epoch-harmonic}, now on $B_2(k)$ with cutoff radius
+$D\ge 8$, has error bounded by $C A/D$ by H\"older.
+Taking $D$ sufficiently large polynomial in $A$ gives
+\eqref{eq:epoch-source} with a polynomial $P$.
+
+\paragraph{Placing all the boxes.}
+All the bounds just obtained hold independently of $R$, provided
+$R$ is large enough that the cutoff balls just used lie in $B_{R/2}$.
+Fix $P$ sufficiently large polynomial in $A$ as in
+Proposition~\ref{prop:epoch}. Choose $m,d,\alpha$ as in
+Proposition~\ref{prop:one}. The walk, including the tests for the
+next cube, visits only $B_{C P\alpha^2}$, since there are at most $P$
+marked cubes. In the proof of \eqref{eq:epoch-transfer} the test
+ball has radius $100(2+P+40+d)$, also polynomial.
+Consequently a single requirement $R\ge C A^C$ places the walk, the
+unit neighborhoods of its boxes, and every continuation cylinder
+strictly inside $B_{R/4}$. These are the only regions needed for
+the proof of Proposition~\ref{prop:one}. We have therefore obtained
+its implication from $|U(0,0)|>\mu$ to the annular lower bound with
+outer radius polynomial in $A$. The annuli in original variables
+lie inside $B_4$. Sum as in Theorem~\ref{thm:regular}, starting at
+radius $(C A^C)^{-1}$ and using only the local $L^3$ bound at
+time $t$. This proves the asserted estimate.
+\end{proof}
+
+\begin{corollary}\label{cor:local-orlicz}
+Let $\Omega\subset\mathbb R^3$ be open, $T\in\mathbb R$ and $\tau>0$. Let $(u,p)$
+be a solution of the unforced equations that is smooth on
+$\Omega\times(T-\tau,T)$ and locally suitable up to $T$,
+with $p\in L^{3/2}(B\times(T-\tau',T))$ for each ball $B$ compactly
+contained in $\Omega$ and each $0<\tau'<\tau$.
+At every interior singular point $x_0$ at time $T$,
+the conclusion of Corollary~\ref{cor:orlicz} holds with possibly
+different absolute exponents and with the spatial integral restricted
+to any fixed neighborhood of $x_0$ inside $\Omega$.
+\end{corollary}
+
+\begin{proof}
+Translate $x_0$ to zero. Fix $0<d<1$ small enough that the closed
+ball of radius $2d$ is inside the neighborhood and $5d^2<\tau$, so that
+the solution is defined on the last $5d^2$ units of time.
+For $T-d^2<t<T$ write
+\[
+ R_k=d(2-2^{-k}),\qquad Q_k=B_{R_k}\times[t-R_k^2,t],\qquad
+ A_k=2+\|u\|_{L^\infty L^3(Q_k)} \quad (k\ge0).
+\]
+With $\Lambda$ as in Corollary~\ref{cor:orlicz}, let
+\[
+ J(t)=1+\sup_{T-5d^2\le s\le t}
+       \int_{B_{2d}}\frac{|u(x,s)|^3}{\Lambda(|u(x,s)|)^\theta}\,dx .
+\]
+Apply Theorem~\ref{thm:local} at each point of $Q_k$, rescaling by
+$\lambda_k=d\,2^{-k-4}$. The required cylinder lies inside $Q_{k+1}$.
+Including the velocity scaling factor gives, for some absolute
+$D\ge1$,
+\[
+ \sup_{Q_k}\Lambda(|u|)\le C_*\, 2^k A_{k+1}^D,\qquad
+ A_k^3\le C_* J(t)\,2^{k\theta} A_{k+1}^{D\theta}.
+\]
+Here $C_*$ may depend on $d$ but is independent
+of $t,k$ and $0<\theta\le1$. Set $\theta=\beta=1/(2D)$.
+Iterating the second inequality in logarithms gives
+$A_0\le C_*' J(t)^{1/(3-D\theta)}$ because $q=D\theta/3<1$,
+$\sum_{k\ge0} k q^k<\infty$ and $q^n\log A_n\to0$ by smoothness
+for each fixed $t<T$.
+
+If the asserted limsup is finite, then
+$J(t)\le C \Lambda((T-t)^{-1})^\beta$.
+One more application of Theorem~\ref{thm:local} on a fixed smaller
+cylinder gives
+\[
+ \Lambda(\|u(t)\|_{L^\infty(B_{d/8})})
+ \le C\Lambda((T-t)^{-1})^{D\beta/(3-D\theta)} .
+\]
+Since the exponent is strictly below one,
+$\|u(t)\|_{L^\infty(B_{d/8})}\le C(T-t)^{-1/4}$ at late times.
+A contradiction from this quarter power also ends the argument in
+\cite[Section~7, (218)--(225)]{BarkerLocal}. The iteration over nested
+cylinders above and the direct check of smallness below are not taken from there.
+We now check that this bound rules out a singularity at the origin.
+On $B_\rho\times(T-\rho^2,T)$ the velocity cubed has integral
+$O(\rho^{7/2})$. Split the pressure using the double Riesz transform
+on the product restricted to $B_{d/8}$ and a harmonic remainder.
+The part from $B_{2\rho}$ has $3/2$-power integral $O(\rho^{7/2})$
+by Calder\'on--Zygmund. The rest of the transform, after subtracting
+its value at the origin, is bounded by $C(T-t)^{-1/2}$ on $B_\rho$
+by integration of the difference kernel $C\rho |x|^{-4}$.
+The harmonic remainder is in $L^{3/2}_t L^\infty(B_{d/16})$
+by interior estimates and has $3/2$-power integral $O(\rho^3)$
+on the shrinking cylinder. Thus after division by $\rho^2$ all
+terms tend to zero. For small fixed $\rho$ apply
+\cite[Theorem~2.1]{JS} with zero drift on cylinders of radius $\rho/2$
+centered at zero and ending in $(T-\rho^2/2,T)$. The scaled integrals
+are at most four times those on the larger cylinder, and suitability
+is preserved under the pressure normalization. This bounds the speed
+near the point, a contradiction.
+\end{proof}
+
+\section{Counting simultaneous singular points}\label{sec:count}
+
+Choe, Wolf and Yang \cite[Theorem~2]{CWY} obtained finiteness at
+each singular time under uniform control in weak $L^3$.
+Barker \cite[Theorem~2]{Barker} obtained a bound of order $M^{20}$
+at the first singular time when the weak $L^3$ norm is at most $M$
+along a sequence approaching that time. His Remark~1 also gives
+$C_s M^{6s}$ for $3<s\le10/3$ in this setting, and $C_s M^{2s}$ for the
+same $s$ under the stronger assumption \cite[(72)]{Barker} that the weak $L^3$ norm is at
+most $M$ at all times of the interval before the singular time. Related hypotheses include
+the weak-in-time Serrin condition in \cite[Theorem~5.3]{WZ} and
+the sequence of Besov bounds in \cite[Theorem~B]{Popkin}.
+Popkin's Theorem~B states the bound $C_{q,s} M^{6q-9}$ in his
+solution class, including $s=-1+3/q$, while
+Proposition~5.2 there is stated for $s>-1+3/q$. Our proof uses neither.
+For every fixed $\varepsilon>0$ take $q=3+\varepsilon/6$
+and $s=-1+3/q$. The stated theorem then yields the exponent
+$9+\varepsilon$ under the sequential weak $L^3$ hypothesis in that class. Indeed the heat characterization of
+$\dot B^s_{q,\infty}$ and
+$\|e^{t\Delta}f\|_q\le C_q t^{-(1-3/q)/2}\|f\|_{3,\infty}$
+give the embedding. The latter estimate follows by splitting at
+$|f|=t^{-1/2}\|f\|_{3,\infty}$, applying $L^q$ contraction to
+the lower part and the $L^2$ to $L^q$ heat estimate to the upper
+part, and integrating the distribution function in each norm.
+Barker considers weak Leray--Hopf solutions and Popkin suitable weak
+Leray--Hopf solutions, each at the first time at which smoothness is lost.
+Proposition~\ref{prop:count} is stated for classical solutions on $[0,T)$,
+where $T$ is the first singular time.
+
+Counting a finite set of singular points by disjoint balls that each
+carry a fixed amount of a scaled quantity has precedents in
+\cite[Section~4.1]{Barker}, \cite[Section~5.2]{Popkin},
+\cite[Corollary~9]{BP} and in the earlier qualitative arguments cited there.
+Here we count disjoint concentrations of the kinetic energy
+\emph{at the initial end of each rescaled interval}.
+A local energy estimate separates the cost of one concentration
+from the distance at which it may occur. This cost is an absolute
+constant, and only the distance grows with the measured tail $H(r)$ defined next.
+
+Let $u$ be a classical solution on $\mathbb R^3\times[0,T)$ with
+finite first singular time $T>0$. Let $\Sigma_T$ be the set of singular points
+at $T$, as defined in the Introduction.
+For $0<r<\sqrt T$ recall the quantity in Corollary~\ref{cor:persist},
+\[
+ H(r)=\frac1r\int_{\{|u(T-r^2)|>a/(2r)\}} |u(x,T-r^2)|^2\,dx .
+\]
+The choice of $a$ is absolute and is made small enough for both arguments.
+Write $\|f\|_{p,\infty}=\sup_{\lambda>0}
+\lambda|\{|f|>\lambda\}|^{1/p}$.
+
+\begin{proposition}\label{prop:count}
+For each $0<r<\sqrt T$, the set $\Sigma_T$ is covered by at most $C H(r)$
+balls of radius $C(1+H(r)^{5/3})r$. In particular,
+\begin{equation}\label{eq:count}
+ \#\Sigma_T\le C\liminf_{r\downarrow0}H(r)
+ \le C'\liminf_{s\uparrow T}\|u(s)\|_{3,\infty}^3 .
+\end{equation}
+All constants are absolute.
+\end{proposition}
+
+\begin{proof}
+Fix $x_0\in\Sigma_T$. Replace the velocity by
+$r u(x_0+r x,T+r^2 t)$ on $-1\le t<0$, keeping the notation $u$,
+and put $H=H(r)$. We will find a ball of radius two centered within
+$C(1+H^{5/3})$ of the origin on which
+\begin{equation}\label{eq:count-charge}
+ \int_{B_2(k)\cap\{|u(-1)|>a/2\}} |u(x,-1)|^2\,dx\ge c .
+\end{equation}
+Use the decomposition of Section~\ref{sec:epoch}, so
+$u=v+w$, $\|v\|_\infty\le C a$ and
+$\int_{-1}^0\int |w|^{10/3}\le C H^{5/3}$.
+These bounds hold on the open interval by the same energy estimate
+up to each earlier time.
+
+For $k\in\mathbb Z^3$ put
+\[
+ f_k(t)=\|u\|_{L^3(B_1(k)\times(-1,t))}^2,\qquad
+ g_k=\|w\|_{L^3(B_1(k)\times(-1,0))}^2,\qquad
+ K_k=(1+|k|)^{-4}.
+\]
+Then $f_k(t)\le C(a^2+g_k)$, and discrete Young's inequality,
+H\"older and bounded overlap give
+\[
+ \sum_k (K*g)_k^{5/3}\le C\sum_k g_k^{5/3}\le C H^{5/3}.
+\]
+For a small fixed $\varepsilon>0$, there is a radius
+$20\le R\le C_\varepsilon(1+H^{5/3})$ such that
+$(K*g)_l\le\varepsilon$ at every lattice site with
+$\big||l|-R\big|\le 10$. Indeed take successive disjoint shells
+with middle radii $20+21j$ for integers $j\ge0$. Each failed shell
+costs at least $\varepsilon^{5/3}$ in the preceding sum.
+For every $|k|\le R$ this implies
+\begin{equation}\label{eq:count-outside}
+ \sum_{|j|>R} K_{k-j} f_j(t)\le C(\varepsilon+a^2).
+\end{equation}
+To see this choose a lattice point $l$ within distance one of the
+radial projection of $k$ onto the sphere of radius $R$, choosing any
+direction for $k=0$. Then
+$|l-j|\le 2|k-j|+1$ whenever $|j|>R$, so the sum is bounded by
+$C(K*f(t))_l$.
+
+For each $k$ the pressure satisfies
+\begin{equation}\label{eq:count-pressure}
+ \|p-h_k\|_{L^{3/2}(B_2(k)\times(-1,t))}
+       \le C(K*f(t))_k
+\end{equation}
+for a function $h_k$ of time only.
+Use the double Riesz transform on $u\otimes u$ restricted to
+$B_4(k)$ and apply Calder\'on--Zygmund. For the remaining sources
+subtract the pressure value at $k$ of that part, as in
+\cite[(3.3)--(3.4)]{JS}. The kernel difference
+for a source at $x$ is bounded by $C|x-k|^{-4}$. Split the sources
+into unit cubes contained in their respective unit balls and use
+Minkowski and H\"older. The subtraction preserves the local energy
+identity and suitability. All quantities on the open slab are
+locally integrable with the indicated powers by the energy bound
+and the pressure representation.
+
+Suppose \eqref{eq:count-charge} fails with $c=\varepsilon$ at
+all lattice sites $|k|\le R$. Write $\gamma=\varepsilon+a^2$ and
+\[
+ E(t)=\max_{|k|\le R}\left(
+ \sup_{-1\le s\le t}\int_{B_1(k)}|u(x,s)|^2\,dx
+ +\int_{-1}^t\int_{B_1(k)}|\nabla u|^2\right).
+\]
+Local Sobolev and interpolation imply $f_k(t)\le C E(t)$
+at these sites. On $B_2(k)$ the initial energy is at most
+$C\gamma$, by assumption. At all sites with $|k|\le R$,
+\eqref{eq:count-outside} and \eqref{eq:count-pressure} give
+\[
+ \|u\|_{L^3(B_2(k)\times(-1,t))}^2+
+ \|p-h_k\|_{L^{3/2}(B_2(k)\times(-1,t))}
+ \le C(E(t)+\gamma).
+\]
+Use a nonnegative smooth energy cutoff equal to one on $B_1(k)$
+and supported in $B_2(k)$. The contribution of its Laplacian is at
+most $C\int_{-1}^t E(s)\,ds+C\gamma$ since each exterior neighboring
+ball has $f_j(t)\le C\gamma$ by the shell choice.
+The cubic and pressure fluxes cost $C(E(t)+\gamma)^{3/2}$ by
+H\"older. Applying these bounds up to each intermediate time gives
+\[
+ E(t)\le C\left(\gamma+\int_{-1}^t E(s)\,ds+
+                         (E(t)+\gamma)^{3/2}\right).
+\]
+Here $C$ is independent of $R$ and $H$. On an interval where
+$E(t)+\gamma$ is below a sufficiently small fixed constant, absorb
+the last term and apply Gronwall. Since $E$ is continuous for $t<0$
+and $E(-1)\le C\gamma$, choosing $\varepsilon$ and $a$ small enough
+precludes a first exit and gives $E(t)\le C'\gamma$ throughout.
+On $B_1(0)\times(-1,0)$ the integral of $|u|^3+|p-h_0|^{3/2}$
+is now at most $C\gamma^{3/2}$. Taking $\gamma$ smaller if necessary,
+apply \cite[Theorem~2.1]{JS} with zero drift on cylinders of radius
+$1/2$ centered at the origin and ending at each $t\in(-1/2,0)$.
+The resulting uniform speed bound contradicts singularity there.
+
+This proves \eqref{eq:count-charge}. Return to the original variables.
+Each singular point is within $C(1+H^{5/3})r$ of the center of a
+ball of radius $2r$ containing high-speed energy at least $c r$.
+A maximal disjoint subfamily has at most $H/c$ members, and every
+omitted ball intersects a selected ball. If $H<c$, then
+\eqref{eq:count-charge} rules out even one singular point, so no
+additive constant is needed. Enlarging the selected balls
+to radius $C'(1+H^{5/3})r$ gives the cover. Along any sequence of
+shrinking scales with bounded $H$, the enlarged radii tend to zero.
+For any fixed finite subset of $\Sigma_T$, each enlarged ball then
+covers at most one of its points. Taking a sequence realizing the
+lower limit proves the first inequality in \eqref{eq:count}, with
+the infinite lower limit case automatic. Finally for $p>2$,
+layer integration gives
+\[
+ \int_{\{|f|>\lambda\}} |f|^2
+ \le \frac{p}{p-2}\lambda^{2-p}\|f\|_{p,\infty}^p.
+\]
+Use $p=3$ and $\lambda=a/(2r)$ for the second inequality.
+\end{proof}
+
+The same reasoning gives
+$\#\Sigma_T\le C_p\liminf_{r\downarrow0}
+r^{p-3}\|u(T-r^2)\|_{p,\infty}^p$ for $2<p<\infty$.
+There is also a quadratic gradient bound
+\[
+ \#\Sigma_T\le C\liminf_{r\downarrow0} r\|\nabla u(T-r^2)\|_2^2 .
+\]
+Indeed on any sequence realizing a finite lower limit here, $H(r)$
+is bounded by Sobolev and the last layer estimate with $p=6$.
+Around any fixed finite collection of singular points choose smooth
+cutoffs with disjoint supports, equal to one in neighborhoods of
+the respective points. For small $r$ each associated ball of radius
+$2r$ from \eqref{eq:count-charge} lies in the corresponding neighborhood.
+Its energy lower bound $cr$ implies a squared $L^6$ norm of at least
+$c'/r$ there by H\"older. Apply Sobolev to the cutoff velocities and
+sum. After multiplication by $r$, the terms with derivatives of the
+fixed cutoffs tend to zero by finite energy. This proves the claim.
+
+\appendix
+\section{Interior spatial derivatives}\label{sec:derivatives}
+
+For clarity we give the bounded-velocity case of Serrin's interior
+regularity theory \cite{Serrin}. Compare \cite[Lemma~9.1]{PV}.
+Only a fixed dimensionless velocity bound is needed here.
+
+\begin{lemma}\label{lem:derivatives}
+Let $r,A>0$. If a smooth solution of the unforced equations has
+$|u|\le A/r$ on a backward cylinder
+$Q_r=B_r(x_0)\times(t_0-r^2,t_0]$, then for each integer $j\ge0$
+\[
+ \sup_{Q_{r/2}}|\nabla^j u|\le C(j,A)r^{-1-j}.
+\]
+\end{lemma}
+\begin{proof}
+Translate and scale to $Q_1$ at the origin. On any $Q_R$, $1/2<R<1$,
+choose a smooth spatial cutoff $\chi$ supported in $B_R$, equal to one
+on a smaller concentric ball. On the whole space put
+\[
+ F=\chi u\otimes u,\qquad
+ w(t)=-\int_{-R^2}^t K_{t-s}*F(s)\,ds,\qquad
+ K_\tau=e^{\tau\Delta}\mathbb P\operatorname{div}
+\]
+where $K_\tau$ denotes the convolution kernel. For $\sigma=0,1/2$
+and $i=0,1$,
+\[
+ \int |x|^\sigma |\nabla^i K_\tau(x)|\,dx
+       \le C\tau^{-(1+i-\sigma)/2}.
+\]
+Indeed the Gaussian derivative of order $n$ costs
+$C_n\tau^{-(n-\sigma)/2}$ with this weight. Use $n=1+i$ and integrate
+the bound for $n=3+i$ from $\tau$ to infinity as in Section~\ref{sec:epoch}.
+In particular $w$ is bounded in terms of $A$.
+
+Where $\chi=1$, the field $v=u-w$ is divergence free and
+$\nabla\times v$ solves the heat equation, since the projection
+changes a force by a gradient. All spatial derivatives of this curl
+on smaller cylinders are bounded by constants times $\|v\|_\infty$.
+Indeed multiply the curl by a space-time cutoff $\eta$ equal to one on a neighborhood of the
+smaller cylinder and vanishing near the lower time and lateral boundary.
+With $\xi=\nabla\times v$ the heat equation for $\eta\xi$ has forcing
+$(\partial_t\eta-\Delta\eta)\xi-2\nabla\eta\cdot\nabla\xi$.
+In the heat representation integrate all spatial derivatives of $v$ by parts.
+At the observation points the resulting kernel derivatives are bounded
+because the forcing is separated in space or in past time.
+Interior elliptic estimates at each time for
+$-\Delta v=\nabla\times(\nabla\times v)$ now bound every spatial
+derivative of $v$ on a further smaller cylinder.
+
+Suppose spatial derivatives of $u$ through order $k$ are bounded on
+$Q_R$, starting with $k=0$. Then $\nabla^k w$ is uniformly
+$1/2$-H\"older in space by moving $k$ derivatives to $F$ and using
+\[
+ \|K_\tau(\cdot+h)-K_\tau\|_1
+ \le C\min(\tau^{-1/2}, |h|\tau^{-1})
+ \le C |h|^{1/2}\tau^{-3/4}.
+\]
+Thus $\nabla^k u$ has this property on smaller cylinders. Repeat
+the decomposition there with a new cutoff, so that $\nabla^k F$
+is uniformly $1/2$-H\"older. Since $\int\nabla K_\tau=0$, subtract
+$\nabla^k F(s,x)$ inside the convolution at $x$. The weighted estimate
+for $i=1$, $\sigma=1/2$ bounds $\nabla^{k+1}w$ by a constant times
+$\int_0^1\tau^{-3/4}\,d\tau$. Together with the estimate for $v$
+this advances the induction. For each fixed $j$ take the finitely
+many intermediate radii strictly between $1$ and $1/2$ with gaps
+depending only on $j$. Rescaling proves the claim.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Barker}
+T.~Barker,
+\emph{Higher integrability and the number of singular points for the
+Navier--Stokes equations with a scale-invariant bound},
+\href{https://arxiv.org/abs/2111.14776v2}{arXiv:2111.14776v2} (2021).
+
+\bibitem{BarkerLocal}
+T.~Barker,
+\emph{Localized quantitative estimates and potential blow-up rates
+for the Navier--Stokes equations},
+\href{https://arxiv.org/abs/2209.15627v1}{arXiv:2209.15627v1} (2022).
+
+\bibitem{BPop}
+T.~Barker and H.~Popkin,
+\emph{Quantitative estimates for the forced Navier--Stokes equations
+and applications},
+\href{https://arxiv.org/abs/2602.09951v1}{arXiv:2602.09951v1} (2026).
+
+\bibitem{BP}
+T.~Barker and C.~Prange,
+\emph{Quantitative regularity for the Navier--Stokes equations
+via spatial concentration},
+\href{https://arxiv.org/abs/2003.06717v3}{arXiv:2003.06717v3} (2020).
+
+\bibitem{BPMild}
+T.~Barker and C.~Prange,
+\emph{Mild criticality breaking for the Navier--Stokes equations},
+\href{https://arxiv.org/abs/2012.09776v2}{arXiv:2012.09776v2} (2021).
+
+\bibitem{CKN}
+L.~Caffarelli, R.~Kohn and L.~Nirenberg,
+\emph{Partial regularity of suitable weak solutions of the Navier--Stokes equations},
+\href{https://doi.org/10.1002/cpa.3160350604}{Comm. Pure Appl. Math. \textbf{35} (1982), 771--831}.
+
+\bibitem{CLM}
+D.~Chamorro, P.~G.~Lemari\'e-Rieusset and K.~Mayoufi,
+\emph{Local stability of energy estimates for the Navier--Stokes equations},
+\href{https://arxiv.org/abs/1709.00343v1}{arXiv:1709.00343v1} (2017).
+
+\bibitem{CWY}
+H.~J.~Choe, J.~Wolf and M.~Yang,
+\emph{On regularity and singularity for
+$L^\infty(0,T;L^{3,w}(\mathbb R^3))$ solutions to the Navier--Stokes equations},
+\href{https://arxiv.org/abs/1611.04725v1}{arXiv:1611.04725v1} (2016).
+
+\bibitem{ESS}
+L.~Escauriaza, G.~A.~Seregin and V.~\v Sver\'ak,
+\emph{$L_{3,\infty}$-solutions of Navier--Stokes equations and backward uniqueness},
+Uspekhi Mat. Nauk \textbf{58} (2003), 3--44.
+
+\bibitem{JS}
+H.~Jia and V.~\v Sver\'ak,
+\emph{Local-in-space estimates near initial time for weak solutions
+of the Navier--Stokes equations and forward self-similar solutions},
+\href{https://doi.org/10.1007/s00222-013-0468-x}{Invent. Math. \textbf{196} (2014), 233--265}.
+Numbering as in \href{https://arxiv.org/abs/1204.0529v1}{arXiv:1204.0529v1}.
+
+\bibitem{Kwon}
+H.~Kwon,
+\emph{The role of the pressure in the regularity theory for the Navier--Stokes equations},
+\href{https://arxiv.org/abs/2104.03160}{arXiv:2104.03160} (2021).
+
+\bibitem{LR}
+Z.~Lei and X.~Ren,
+\emph{Quantitative partial regularity of the Navier--Stokes equations and applications},
+\href{https://arxiv.org/abs/2210.01783v1}{arXiv:2210.01783v1} (2022).
+
+\bibitem{Palasek}
+S.~Palasek,
+\emph{Improved quantitative regularity for the Navier--Stokes equations in a scale of critical spaces},
+\href{https://arxiv.org/abs/2101.08586v2}{arXiv:2101.08586v2} (2021).
+
+\bibitem{PV}
+B.~Pineau and V.~Vicol,
+\emph{On rotated backwards self-similar solutions of the
+incompressible 3D Navier--Stokes equations},
+\href{https://arxiv.org/abs/2607.09619v2}{arXiv:2607.09619v2} (2026).
+
+\bibitem{Popkin}
+H.~Popkin,
+\emph{On rough Calder\'on solutions to the Navier--Stokes equations
+and applications to the singular set},
+\href{https://arxiv.org/abs/2410.07816v1}{arXiv:2410.07816v1} (2024).
+
+\bibitem{Schiffer}
+S.~Schiffer,
+\emph{$L^\infty$-truncation of closed differential forms},
+\href{https://arxiv.org/abs/2102.07568v1}{arXiv:2102.07568v1} (2021).
+
+\bibitem{Serrin}
+J.~Serrin,
+\emph{On the interior regularity of weak solutions of the Navier--Stokes equations},
+\href{https://doi.org/10.1007/BF00253344}{Arch. Rational Mech. Anal. \textbf{9} (1962), 187--195}.
+
+\bibitem{Tao}
+T.~Tao,
+\emph{Quantitative bounds for critically bounded solutions
+to the Navier--Stokes equations},
+\href{https://doi.org/10.1090/pspum/104/01874}{Proc. Sympos. Pure Math. \textbf{104} (2021), 149--193}.
+Numbering as in \href{https://arxiv.org/abs/1908.04958v2}{arXiv:1908.04958v2}.
+
+\bibitem{WZ}
+W.~Wang and Z.~Zhang,
+\emph{On the interior regularity criterion and the number of
+singular points to the Navier--Stokes equations},
+\href{https://arxiv.org/abs/1201.1100v1}{arXiv:1201.1100v1} (2012).
+
+\bibitem{Wolf}
+J.~Wolf,
+\href{https://www.impan.pl/en/publishing-house/banach-center-publications/all/81/0/86774/a-direct-proof-of-the-caffarelli-kohn-nirenberg-theorem}{\emph{A direct proof of the Caffarelli--Kohn--Nirenberg theorem}},
+Banach Center Publ. \textbf{81} (2008), 533--552.
+
+\end{thebibliography}
+\end{document}
