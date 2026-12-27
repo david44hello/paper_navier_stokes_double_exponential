@@ -1,0 +1,12 @@
+Critical bounds for three-dimensional Navier–Stokes flow
+Dave Goel, 2026
+
+CriticalFlow/Lattice.lean and the corresponding lattice definitions adapt
+the lattice tiling and polynomial weight proof by Dave Goel in
+ReverseSquareKnapp/Square/FreeFromPeriodic/Weight.lean. The adaptations
+change namespaces, imports and proofs for Lean 4.37.1. The original release
+retains its Apache License 2.0 grant. See prior/Apache-2.0.txt for the
+original terms. The same applies to the author's earlier verification script
+templates, adapted to this library and statement file.
+
+Mathlib is a separate dependency. This distribution does not include it.

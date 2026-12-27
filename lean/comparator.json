@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CriticalFlow.concentration_and_count",
+    "CriticalFlow.theorem_5_1",
+    "CriticalFlow.corollary_5_2",
+    "CriticalFlow.theorem_6_1",
+    "CriticalFlow.corollary_6_2",
+    "CriticalFlow.proposition_7_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
