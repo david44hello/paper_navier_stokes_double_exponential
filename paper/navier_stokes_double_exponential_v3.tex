@@ -1,15 +1,20 @@
-
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 \emergencystretch=1.5em
 \raggedbottom
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.65}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
 \hypersetup{
   pdftitle={Two Exponentials Suffice to Bound 3D Navier--Stokes Speed in Terms of the Critical Lebesgue Norm},
   pdfauthor={Dave Goel}
@@ -22,6 +27,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -32,11 +38,10 @@
 \subjclass[2020]{Primary 35Q30; Secondary 35B44, 35B65, 76D05}
 \keywords{Navier--Stokes equations, critical norm, quantitative regularity, blowup rate, singular points, unique continuation}
 
-
-
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -45,190 +50,263 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We consider the unforced incompressible Navier--Stokes equations on $\mathbb R^3$ with viscosity one.
-If the velocity $u$ of a classical solution satisfies $\|u(s)\|_{L^3}\le A$ for $0\le s\le t$, where $A\ge2$, we prove that $\sqrt t\,\|u(t)\|_{L^\infty}\le\exp\exp(CA^C)$ with an absolute constant $C$.
-This removes one exponential from Tao's bound for the same solutions. A double exponential was known before under axial symmetry or with spatial weights.
-The same bound holds in the interior of a space-time cylinder, using only a bound on the spatial $L^3$ norm of the velocity uniform in time on a larger cylinder. No bound on the pressure is needed.
-Suppose now that a classical solution breaks down at a first singular time $T$. Then, for some absolute constants $\theta,\beta>0$, the integral of $|u|^3/(\log\log(e^e+|u|))^\theta$ over $\mathbb R^3$ is not bounded by any constant multiple of $(\log\log(1/(T-t)))^\beta$ as $t\to T$.
-Near a singular point, one whole-space measurement of the kinetic energy carried at high speed at an earlier time determines a lower bound for the energy in an annulus around the point, at all times close to $T$ and, for the weak $L^2$ trace, at $T$.
-The number of singular points at time $T$ is at most a constant times the cube of the lower limit of the weak $L^3$ norm as $t\to T$.
-The proof of the speed bound finds a box in which the flow is regular. It moves from one exceptional unit cube to the next so that one coordinate increases at every move, and then it propagates vorticity through the box with a weight that is convex in time.\footnotemark[2]
+We study smooth solutions of the unforced 3D Navier--Stokes equations at unit viscosity whose velocity $u$, Riesz-transform pressure, and derivatives lie in $L^2(\mathbb R^3)$ uniformly on compact time intervals.
+If $\|u(s)\|_{L^3}\le A$ on $[0,t]$ ($A\ge 2$), then $t^{(1+j)/2}\|\nabla^j u(t)\|_{L^\infty}\le\exp\exp(C_j A^{C_j})$ for every $j\ge 0$, with $C_j$ depending only on $j$.
+This removes one exponential from Tao's bound for general unweighted $L^3$ flows, whereas two exponentials were known only under axial symmetry or in spatially weighted critical $L^q$ spaces ($q>3$).
+For smooth local solutions, the same bound holds for $r\|u\|_{L^\infty}$ on $B_r(x)\times[s-r^2,s]$ from a uniform $L^3$ bound $A\ge 2$ on $B_{4r}(x)\times[s-4r^2,s]$, with no pressure norm.
+At a finite first singular time $T$, a double-logarithmic Orlicz $L^3$ integral exceeds any multiple of $(\log\log(1/(T-t)))^\beta$ along a sequence $t_n\uparrow T$ for an absolute $\beta>0$ (globally, and locally near any interior singular point for flows smooth before $T$ and locally suitable with locally $L^{3/2}$ pressure up to $T$), settling in the limit-superior sense and sharpening by one logarithm Tao's Orlicz conjecture.
+For these global flows on $\mathbb R^3\times[0,T)$, we also quantify single-slice annular energy persistence up to the weak $L^2$ trace at $T$ and bound the singular-point count at $T$ by $C\liminf_{t\uparrow T}\|u(t)\|_{L^{3,\infty}}^3$ for an absolute $C$.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MDZGX.RCMCJ}{mathpreprints.org/MDZGX.RCMCJ} and \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-27, 04:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25675591}{doi:10.5281/zenodo.25675591} (latest \href{https://doi.org/10.5281/zenodo.25675590}{25675590}) \textperiodcentered{} \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/v1}{GitHub v1}
-\item \textbf{2026-12-27, 10:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25683350}{doi:10.5281/zenodo.25683350} (latest \href{https://doi.org/10.5281/zenodo.25675590}{25675590}) \textperiodcentered{} \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/v2}{GitHub v2}
+\item \textbf{2026-12-27, 10:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25683350}{doi:10.5281/zenodo.25683350} \textperiodcentered{} \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.09240}{Hexagon 2612.09240}
+\item \textbf{2026-12-28, 03:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25703548}{doi:10.5281/zenodo.25703548} \textperiodcentered{} \href{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/main/lean}}
+\footnotetext[2]{\raggedright\fontsize{7.2}{8.8}\selectfont\mathchardef\UrlBigBreakPenalty=10000\renewcommand{\UrlFont}{\ttfamily\fontsize{7.0}{8.5}\selectfont}Lean source link (when available): \url{https://github.com/david44hello/paper_navier_stokes_double_exponential/tree/main/lean}}
 \setcounter{footnote}{2}
 
+\suppressfloats[t]
 \section{Introduction}
 We consider the unforced Navier--Stokes equations on $\mathbb R^3$ at
 unit viscosity,
-\[
+\begin{equation}\label{eq:ns}
  \partial_t u+(u\cdot\nabla)u=\Delta u-\nabla p,\qquad
  \nabla\cdot u=0 ,
-\]
-with velocity $u$ and pressure $p$. How fast can the flow become while the
-spatial $L^3$ norm of its velocity stays bounded? This norm is critical: it is
-unchanged by the scaling of the equations. Tao \cite{Tao} gave the first
-explicit answer, with three exponentials. We show that two suffice, for
-every classical solution. If $u$ is a classical solution on $[0,T]$ and
-$\|u(t)\|_3\le A$ for $0\le t\le T$, where $A\ge2$, then
+\end{equation}
+where $u$ is the velocity and $p$ is the pressure.
+Whether smooth finite-energy solutions of \eqref{eq:ns} remain regular for all time is one of the seven Clay Millennium Prize Problems \cite{Fefferman}, Problem~15 on Smale's list for the next century \cite{Smale}, and Problem~1 among Yudovich's eleven great problems of mathematical hydrodynamics \cite{Yudovich}.
+Here we ask a sharper quantitative question: how large can the flow speed become while the spatial $L^3$ norm of the velocity stays bounded?
+This norm is critical because it is invariant under the scaling symmetry $(u_\lambda,p_\lambda)(x,t)=(\lambda u(\lambda x,\lambda^2 t),\lambda^2 p(\lambda x,\lambda^2 t))$ of \eqref{eq:ns}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig1_speed_bounds.pdf}
+\caption{Quantitative speed bounds for classical whole-space or smooth local unweighted $L^3$ solutions of \eqref{eq:ns} ($A\ge 2$).
+\emph{Top:} Earlier bounds for general unweighted $L^3$ flows reached triple-exponential order globally (Tao \cite{Tao}) and locally with an $L^{3/2}$ pressure norm (Barker \cite{BarkerLocal}); Palasek \cite{Palasek} reached a double exponential only in weighted critical $L^q$ spaces ($q>3$) or under axial symmetry.
+\emph{Bottom:} This paper (Theorems~\ref{thm:regular} and~\ref{thm:local}) removes one full exponential across all general unweighted $L^3$ flows, globally for $\sqrt{t}\|u(t)\|_\infty$ and locally for $r\|u\|_{L^\infty}$ with no pressure bound. Vertical spacing shows $\log\log$ growth order schematically up to constants.}
+\label{fig:speed}
+\end{figure}
+
+Escauriaza, Seregin, and \v Sver\'ak \cite{ESS} used compactness and backward uniqueness to show that a uniform bound on $\|u(t)\|_3$ rules out finite-time breakdown (see \cite[Theorem~1.1]{Tao}).
+Tao \cite[Theorems~1.2 and~1.4]{Tao} replaced those qualitative arguments with quantitative Carleman inequalities and obtained the first explicit speed bound, featuring three exponentials, together with a triple-logarithmic blowup rate.
+Palasek \cite[Theorem~1]{Palasek} obtained a double-exponential bound in a family of weighted critical spaces, including unweighted $L^3$ under axial symmetry.
+We show that two exponentials suffice for every classical solution in unweighted $L^3$, with no symmetry assumption: if $\|u(t)\|_3\le A$ for $0\le t\le T$ and $A\ge2$, then
 \[
- \sqrt t\,\|u(t)\|_\infty\le\exp\exp(CA^C)\qquad(0<t\le T)
+ \sqrt t\,\|u(t)\|_\infty\le\exp\exp(CA^C)\qquad(0<t\le T),
 \]
-with an absolute constant $C$, which does not depend on the solution, on its
-energy or on $T$. Theorem~\ref{thm:regular} states this together with bounds
-for all spatial derivatives, and Theorem~\ref{thm:local} is an interior version
-of the bound for the speed.
-Table~\ref{tab:known} compares these results with earlier ones.
+where $C$ is an absolute constant independent of the solution, its energy, and $T$.
+We also establish the same double-exponential speed bound locally on an interior cylinder, without requiring any norm of the pressure.
+In addition, a separate initial-slice energy argument lowers the sequential weak-$L^3$ bound on simultaneous singular points from exponents just above $9$ (and Barker's $20$) down to a cubic bound.
+Figures~\ref{fig:speed} and~\ref{fig:count} and Table~\ref{tab:known} compare these results with earlier work.
 
-As in \cite{Tao}, a classical solution is smooth, and on each compact time
-interval of existence the spatial $L^2$ norms of the velocity, the pressure and
-all their derivatives are bounded. On $\mathbb R^3$ the pressure is the usual one,
-given by Riesz transforms. In local estimates we may subtract a function of time from it.
-In Theorem~\ref{thm:local}, $p$ is any smooth function that satisfies the
-equations together with $u$ in the cylinder. We write $\|\cdot\|_p$ for the norm of
-$L^p(\mathbb R^3)$, and $C$ is an absolute constant that may change from line to line.
-We call $T$ the first singular time of a classical solution on $[0,T)$ if the
-solution does not extend to a classical solution on $[0,T]$.
-A point is singular at $T$ if the speed is unbounded in every sufficiently small backward
-space-time cylinder about that point ending at $T$.
-We write $Q_r(x,t)=B_r(x)\times(t-r^2,t]$, omitting the center
-when clear and excluding the top when the solution is defined
-only before $t$.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig2_singular_count.pdf}
+\vspace{-6pt}
+\caption{Chronological progression of upper bounds $\#\Sigma_T\le C M^\gamma$ on simultaneous singular points at a first singular time $T$, where $M=\liminf_{t\uparrow T}\|u(t)\|_{3,\infty}$ (hollow circles mark open endpoints).
+Choe, Wolf, and Yang \cite{CWY} proved finiteness under uniform weak-$L^3$ control; along a sequence, Barker \cite{Barker} gave $\gamma=20$ ($6s>18$ for $s>3$, and $2s>6$ uniformly) and Popkin \cite{Popkin} gave $9+\varepsilon$ in his Besov class.
+Theorem~\ref{thm:count} cuts the exponent to $\gamma=3$ for classical pre-breakdown flows.}
+\label{fig:count}
+\end{figure}
 
-\begin{table}[t]
-\centering\small
-\caption{Earlier bounds and the bounds of this paper. $C$ is an absolute
-constant, and $C_q$, $C_s$, $C_\varepsilon$ depend only on the index.
-\emph{Upper part:} $A\ge2$ (sufficiently large for Barker) controls the velocity
-norms uniformly in time and, for Barker, the space-time integral of $|p|^{3/2}$.
-The bounds are for the speed in scaled units, and the interior regions differ.
-Palasek's norm is the $L^q$ norm of $\varrho^{1-3/q}u$, with $\varrho$ the distance
-to the axis. \emph{Lower part:} $M$, sufficiently large, bounds the weak $L^3$ norm, all
-sequences of times approach the first singular time, $3<s\le10/3$ and
-$\varepsilon>0$. The classes of solutions differ, see Section~\ref{sec:count}.}
+\begin{table}[!b]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Earlier bounds and the bounds of this paper ($C$ absolute; $C_q,C_s,C_\varepsilon$ depend only on the index).
+\emph{Upper:} Classical global (Thm.~\ref{thm:regular}) or smooth local (Thm.~\ref{thm:local}) solutions, $A\ge2$ (large for Barker; Barker also bounds $\iint|p|^{3/2}$); Palasek uses $\|\varrho^{1-3/q}u\|_q$ ($\varrho$ axial distance).
+\emph{Middle:} $\limsup$ as $t\uparrow T$, $\Lambda(s)=\log\log(e^e+s)$; Cor.~\ref{cor:local-orlicz} assumes smoothness before $T$, local suitability, and $p\in L^{3/2}_{\mathrm{loc}}$ up to $T$.
+\emph{Lower:} $M$ bounds weak $L^3$ ($3<s\le10/3$, $\varepsilon>0$); solution classes differ, see Section~\ref{sec:count}.}
 \label{tab:known}
 \begin{tabular}{@{}lll@{}}
 \toprule
  & Hypothesis & Bound\\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Maximal speed}}\\
+\multicolumn{3}{@{}l}{\emph{Maximal speed (scaled units)}}\\
 Tao \cite[Thm.~1.2]{Tao} & $L^3$ norm on $\mathbb R^3$ & $\exp\exp\exp(CA^C)$\\
-Palasek \cite[Thm.~1]{Palasek} & weighted $L^q$ norm, $3<q<\infty$ & $\exp\exp(C_qA^{C_q})$\\
- & same with $2<q\le3$, axial symmetry & $\exp\exp(C_qA^{C_q})$\\
-Barker \cite[Thm.~1]{BarkerLocal} & local $L^3$ norm and pressure, short final layer & $\exp\exp\exp(CA^C)$\\
+Palasek \cite[Thm.~1]{Palasek} & weighted $L^q$, $3<q<\infty$ & $\exp\exp(C_qA^{C_q})$\\
+ & weighted $L^q$, $2<q\le3$, axisymmetric & $\exp\exp(C_qA^{C_q})$\\
+Barker \cite[Thm.~1]{BarkerLocal} & local $L^3$ + pressure, short final layer & $\exp\exp\exp(CA^C)$\\
 \textbf{Theorem~\ref{thm:regular}} & $L^3$ norm on $\mathbb R^3$ & $\exp\exp(CA^C)$\\
-\textbf{Theorem~\ref{thm:local}} & local $L^3$ norm & $\exp\exp(CA^C)$\\
+\textbf{Theorem~\ref{thm:local}} & local $L^3$ norm (no pressure bound) & $\exp\exp(CA^C)$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Orlicz blowup at a first singular time $T$ (limit superior)}}\\
+Barker--Prange \cite[Thm.~2]{BPMild} & global finite-energy blowup & $4$ iterated logs in $|u|$\\
+Barker--Popkin \cite[Thm.~A]{BPop} & local suitable blowup & $4$ iterated logs in $|u|$\\
+\textbf{Corollaries~\ref{cor:orlicz} \& \ref{cor:local-orlicz}} & global / local smooth-before-$T$, $p\in L^{3/2}_{\mathrm{loc}}$ & $2$ logs in $|u|$ and $(T-t)^{-1}$\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Number of singular points at the first singular time}}\\
-Barker \cite[Thm.~2, Rem.~1]{Barker} & bound along a sequence of times & $CM^{20}$, \ $C_sM^{6s}$\\
- & bound at all times before & $C_sM^{2s}$\\
-Popkin \cite[Thm.~B]{Popkin}, see Section~\ref{sec:count} & bound along a sequence of times & $C_\varepsilon M^{9+\varepsilon}$\\
-\textbf{Proposition~\ref{prop:count}} & bound along a sequence of times & $CM^3$\\
+Barker \cite[Thm.~2, Rem.~1]{Barker} & weak $L^3$ along a sequence & $CM^{20}$, \ $C_sM^{6s}$\\
+ & weak $L^3$ uniformly before $T$ & $C_sM^{2s}$\\
+Popkin \cite[Thm.~B]{Popkin} & weak $L^3$ / Besov along a sequence & $C_\varepsilon M^{9+\varepsilon}$\\
+\textbf{Theorem~\ref{thm:count}} & weak $L^3$ along a sequence & $CM^3$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Escauriaza, Seregin and \v Sver\'ak \cite{ESS} proved that a bound on the
-$L^3$ norm rules out breakdown, see \cite[Theorem~1.1]{Tao}.
-Tao \cite[Theorems 1.2 and 1.4]{Tao} obtained a triple exponential
-velocity bound from this norm and a corresponding triple logarithmic
-lower bound along a sequence approaching breakdown. Palasek
-\cite[Theorem 1]{Palasek} reached a double exponential for a family
-of weighted critical spaces, including unweighted $L^3$ under axial
-symmetry. Our main result, Theorem~\ref{thm:regular}, gives the double
-exponential estimate in unweighted $L^3$ for general flows.
+\subsection{Conventions and main results}
+As in \cite{Tao}, a \emph{classical solution} of \eqref{eq:ns} on $[0,T]$ is smooth, and on each compact time
+interval of existence the spatial $L^2$ norms of the velocity, the pressure and
+all their derivatives are bounded. On $\mathbb R^3$ the pressure is the usual one,
+given by Riesz transforms. In local estimates we may subtract a function of time from it;
+in Theorem~\ref{thm:local}, $p$ is any smooth function satisfying \eqref{eq:ns} together with $u$ in the cylinder.
+We write $\|\cdot\|_p$ for the norm of $L^p(\mathbb R^3)$, $\|f\|_{p,\infty}=\sup_{\lambda>0}\lambda|\{|f|>\lambda\}|^{1/p}$ for the weak $L^p$ quasinorm, and $C$ for an absolute constant that may change from line to line.
+We call $T>0$ the \emph{first singular time} of a classical solution on $[0,T)$ if the
+solution does not extend to a classical solution on $[0,T]$.
+A point $x_0\in\mathbb R^3$ is \emph{singular at $T$} if the speed is unbounded in every sufficiently small backward
+space-time cylinder $Q_r(x_0,T)=B_r(x_0)\times(T-r^2,T)$, and we write $\Sigma_T$ for the set of singular points at $T$.
+In general we write $Q_r(x,t)=B_r(x)\times(t-r^2,t]$, omitting the center when clear and excluding the top when the solution is defined only before $t$.
+Finally, we set $\Lambda(s)=\log\log(e^e+s)$ for $s\ge0$.
 
-\begin{itemize}
-\item Corollary~\ref{cor:orlicz} shows that the integral of $|u|^3$, even with
-$|u|^3$ divided by a small power of a double logarithm of $|u|$, grows at least at a
-double logarithmic rate along a sequence of times approaching $T$. This is a
-statement about the limit superior. Compare the conjecture in
-\cite[Remark 1.6]{Tao} and the results with four logarithms in
-\cite[Theorem 2]{BPMild} and \cite[Theorem A]{BPop}.
-\item Corollary~\ref{cor:persist} gives a lower bound for the energy in an
-annulus of scale $r$ around a singular point. It depends only on the kinetic energy
-at high speed at the one time $T-r^2$. If this energy, in scaled units, is bounded
-for a set of scales $r$ of positive lower logarithmic density, then the integral of
-$|u|^3$ near the point has a logarithmic lower bound
-at every sufficiently late time (Corollary~\ref{cor:density}).
-Barker and Prange \cite[Theorem 1]{BP} obtain a logarithmic bound
-on shrinking balls under a uniform weak $L^3$ bound. Compare also the
-local questions in \cite{BarkerLocal}.
-\item In Section~\ref{sec:local} we prove the interior bound without
-a prescribed pressure norm. Following the approach of Wolf
-\cite{Wolf} and Chamorro, Lemari\'e-Rieusset and Mayoufi
-\cite[Section~2 and Lemma~3.2(A)]{CLM}, we use a harmonic correction.
-We estimate the time integral of a harmonic pressure gradient by
-spatial averaging. Adding this integral
-to the velocity leaves the vorticity unchanged. We use the perturbed
-regularity criterion of Jia and \v Sver\'ak \cite[Theorem 2.1]{JS}
-for the resulting equation. The local blowup criterion
-(Corollary~\ref{cor:local-orlicz}) concerns interior points only and
-assumes in addition that the solution is suitable and that the pressure is
-locally integrable to the power $3/2$ up to the singular time.
-\item Proposition~\ref{prop:count} bounds the number of singular points by a
-constant times the cube of the lower limit of the weak $L^3$ norm as $t\uparrow T$.
-It improves the exponent twenty of
-\cite[Theorem 2]{Barker} to three. Section~\ref{sec:count} compares it
-with the smaller exponents in \cite[Remark~1]{Barker} and \cite{Popkin}
-and names the classes of solutions. The same covering also bounds the number by a
-constant times the lower limit of $r\|\nabla u(T-r^2)\|_2^2$ as $r\downarrow0$.
+Our first main theorem establishes double-exponential control of the velocity and all spatial derivatives in terms of the global $L^3$ norm.
+
+\begin{theorem}[Global double-exponential regularity]\label{thm:regular}
+Let $u$ be a classical solution of the unforced three-dimensional
+Navier--Stokes equations \eqref{eq:ns} on $\mathbb R^3\times[0,T]$ at unit viscosity.
+Suppose $\sup_{0\le t\le T}\|u(t)\|_3\le A$ with $A\ge 2$.
+Then for each integer $j\ge 0$,
+\[
+ \sup_{0<t\le T}t^{(1+j)/2}\|\nabla^j u(t)\|_\infty
+       \le \exp\exp(C_j A^{C_j}),
+\]
+where the constant $C_j$ depends only on $j$.
+\end{theorem}
+
+From Theorem~\ref{thm:regular} we deduce a quantitative blowup rate for an Orlicz-modified $L^3$ integral with only two iterated logarithms. This resolves (in the limit-superior sense) and strengthens by one logarithm the conjecture in Tao \cite[Remark~1.6]{Tao}, and it improves the four-logarithm results of Barker and Prange \cite[Theorem~2]{BPMild} and Barker and Popkin \cite[Theorem~A]{BPop}.
+
+\begin{corollary}[Global Orlicz blowup rate]\label{cor:orlicz}
+Let $u$ be a classical solution of \eqref{eq:ns} on $\mathbb R^3\times[0,T)$ with finite first
+singular time $T>0$. There are absolute constants
+$\theta,\beta>0$ such that
+\[
+ \limsup_{t\uparrow T}\frac{1}{\Lambda((T-t)^{-1})^\beta}
+ \int_{\mathbb R^3}\frac{|u(x,t)|^3}{\Lambda(|u(x,t)|)^\theta}\,dx
+       =\infty .
+\]
+\end{corollary}
+
+Next, we localize the double-exponential speed bound to an interior cylinder without assuming any bound on the pressure or exterior data.
+
+\begin{theorem}[Pressure-free interior regularity]\label{thm:local}
+Let $(u,p)$ be a smooth solution of \eqref{eq:ns} on a
+neighborhood of $\overline B_4\times[-4,0]$. Suppose
+\[
+ \|u\|_{L^\infty_t L^3_x(B_4\times[-4,0])}\le A,\qquad A\ge2 .
+\]
+Then
+\[
+ \|u\|_{L^\infty(B_1\times[-1,0])}\le \exp\exp(C A^C)
+\]
+with an absolute constant $C$. No bound on the pressure is assumed.
+Equivalently, at any radius $r>0$, the same bound holds for $r$
+times the speed on $B_r(x)\times[s-r^2,s]$ under the corresponding
+hypothesis on $B_{4r}(x)\times[s-4r^2,s]$.
+\end{theorem}
+
+Iterating Theorem~\ref{thm:local} over nested cylinders gives the local counterpart of Corollary~\ref{cor:orlicz} at any interior singular point.
+
+\begin{corollary}[Interior Orlicz blowup rate]\label{cor:local-orlicz}
+Let $\Omega\subset\mathbb R^3$ be open, $T\in\mathbb R$, and $\tau>0$. Let $(u,p)$
+be a solution of \eqref{eq:ns} that is smooth on
+$\Omega\times(T-\tau,T)$ and locally suitable up to $T$,
+with $p\in L^{3/2}(B\times(T-\tau',T))$ for each ball $B$ compactly
+contained in $\Omega$ and each $0<\tau'<\tau$.
+At every interior singular point $x_0\in\Omega$ at time $T$,
+there are absolute constants $\theta,\beta>0$ such that for every fixed neighborhood $B\subset\Omega$ of $x_0$,
+\[
+ \limsup_{t\uparrow T}\frac{1}{\Lambda((T-t)^{-1})^\beta}
+ \int_{B}\frac{|u(x,t)|^3}{\Lambda(|u(x,t)|)^\theta}\,dx
+       =\infty .
+\]
+\end{corollary}
+
+To study energy concentration near a singular point $x_0\in\Sigma_T$ at a single earlier time $T-r^2$, we measure the scale-invariant high-speed kinetic energy $H(r)$ carried by fluid moving faster than $a/(2r)$ on that slice.
+Whenever $H(r)$ is finite, kinetic energy persists in a polynomial annulus around $x_0$ all the way to the weak $L^2$ trace at $T$, and if scales with bounded $H(r)$ have positive lower logarithmic density, the local $L^3$ norm grows at least logarithmically at every late time.
+
+\begin{theorem}[Single-slice persistence and logarithmic blowup]\label{thm:persist}
+There exist absolute constants $a>0$ and $C\ge 1$ with the following properties.
+Let $u$ be a classical whole-space solution of \eqref{eq:ns} on $[0,T)$ with finite
+first singular time $T>0$, and let $x_0\in\Sigma_T$. For $0<r\le\sqrt T$, set
+\[
+ H(r):=r^{-1}\int_{\{|u(T-r^2)|>a/(2r)\}} |u(x,T-r^2)|^2\,dx,
+ \qquad K:=(2+H(r))^C .
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $0<r\le\sqrt T$,
+\[
+ \int_{\{r/2<|x-x_0|<Kr\}} |u(x,t)|^2\,dx
+           \ge r e^{-K}\qquad (T-r^2/K\le t\le T),
+\]
+where $u(\cdot,T)$ denotes the weak $L^2$ limit of $u(\cdot,t)$ as $t\uparrow T$, which exists.
+\item Suppose that for some $0<r_0<\sqrt T$ and $0\le L<\infty$ the set $\{H(r)\le L\}$ has positive lower logarithmic density:
+\[
+ \liminf_{\rho\downarrow0}
+ \frac{\int_\rho^{r_0}{\bf1}_{\{H(r)\le L\}}\,dr/r}
+      {\log(r_0/\rho)}>0 .
+\]
+Then for every fixed neighborhood $B$ of $x_0$ and all $t<T$ sufficiently close to $T$,
+\[
+ \int_B|u(x,t)|^3\,dx\ge c\log\bigl(1/(T-t)\bigr),
+\]
+where $c>0$ depends only on $L$ and the lower density.
+\end{enumerate}
+\end{theorem}
+
+Finally, we use a separate local energy argument at the initial slice $T-r^2$ of each rescaled interval to count simultaneous singular points with cubic dependence on the weak $L^3$ norm.
+
+\begin{theorem}[Cubic bound on simultaneous singular points]\label{thm:count}
+With the absolute constant $a>0$ and the quantity $H(r)$ of Theorem~\ref{thm:persist}, let $u$ be a classical solution of \eqref{eq:ns} on $\mathbb R^3\times[0,T)$ with finite first singular time $T>0$.
+For every $0<r<\sqrt T$, the singular set $\Sigma_T$ is covered by at most $C H(r)$ balls of radius $C(1+H(r)^{5/3})r$. In particular,
+\begin{equation}\label{eq:count}
+ \#\Sigma_T\le C\liminf_{r\downarrow0}H(r)
+ \le C'\liminf_{s\uparrow T}\|u(s)\|_{3,\infty}^3 ,
+\end{equation}
+where $C$ and $C'$ are absolute constants.
+\end{theorem}
+
+As we show at the end of Section~\ref{sec:count}, the same covering argument gives the weak-$L^p$ and quadratic gradient bounds
+\[
+ \#\Sigma_T\le C_p\liminf_{r\downarrow0}r^{p-3}\|u(T-r^2)\|_{p,\infty}^p \quad (2<p<\infty),
+ \qquad
+ \#\Sigma_T\le C\liminf_{r\downarrow0}r\|\nabla u(T-r^2)\|_2^2 .
+\]
+
+\subsection{Earlier work, proof mechanism, and scope}
+We place these theorems briefly beside the main prior results.
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Global and local speed bounds.} Tao \cite[Theorem~1.2]{Tao} proved a triple-exponential bound in unweighted $L^3(\mathbb R^3)$, and Palasek \cite[Theorem~1]{Palasek} reached a double exponential in weighted critical spaces or under axial symmetry. We remove both restrictions in Theorem~\ref{thm:regular}. Locally, Barker \cite[Theorem~1]{BarkerLocal} obtained a triple-exponential bound on a short final layer under local $L^3$ control and an $L^{3/2}$ pressure norm. In Section~\ref{sec:local}, following Wolf \cite{Wolf} and Chamorro, Lemari\'e-Rieusset and Mayoufi \cite[Section~2 and Lemma~3.2(A)]{CLM}, we absorb the harmonic pressure into a curl-free time primitive $b$, estimate $b$ by spatial averaging, and apply the perturbed regularity criterion of Jia and \v Sver\'ak \cite[Theorem~2.1]{JS} without assuming any pressure norm.
+\item \emph{Logarithmic blowup and persistence.} Under a uniform weak-$L^3$ bound, Barker and Prange \cite[Theorem~1]{BP} proved a logarithmic lower bound for $\int |u(x,t)|^3\,dx$ on shrinking balls around a singular point at every late time (compare also \cite{BarkerLocal}). In Theorem~\ref{thm:persist} we assume only positive lower logarithmic density of scales with bounded high-speed energy $H(r)$, and we track annular energy all the way to the weak $L^2$ trace at $T$.
+\item \emph{Counting simultaneous singularities.} Under weak-$L^3$ control along a sequence of times, Barker \cite[Theorem~2 and Remark~1]{Barker} bounded $\#\Sigma_T$ by $C M^{20}$ and $C_s M^{6s}$ ($3<s\le 10/3$), and by $C_s M^{2s}$ under a uniform weak-$L^3$ bound before $T$, while Popkin \cite[Theorem~B]{Popkin} reached $C_\varepsilon M^{9+\varepsilon}$ in a sequential Besov class. We lower the sequential exponent to $3$ in Theorem~\ref{thm:count}; Section~\ref{sec:count} compares the exact solution classes.
 \end{itemize}
 
 \paragraph{Where the exponential is saved.}
-The regular-annulus estimate in \cite[Proposition 3.1(vi)]{Tao}
-allows an exponential increase in the radius. This accounts for one
-exponential in the resulting bound \cite[Remark 1.5]{Tao}.
-We follow the strategy of \cite[Section~5]{Tao}: transfer vorticity during
-an interval of regularity (compare \cite[(5.3)--(5.7)]{Tao}), propagate it to
-the final time and sum over disjoint scales (\cite[p.~41]{Tao}).
-Our transfer uses \cite[Proposition 4.3]{Tao}.
-Two steps are new. First, when a cube with large velocity blocks the way, we
-take that cube as the new source of vorticity and keep the scale. Second, we use a
-box on one side of the source and control the error from its far faces.
-For the physical-space concentration approach and quantitative
-intervals of regularity see Barker and Prange
-\cite[Sections~1.1, 3, 6 and~7, Lemmas~27 and~29]{BP}.
-Palasek \cite[Propositions 8--9]{Palasek} uses regularity away
-from an axis and gives a cylindrical backward uniqueness estimate
-that also accommodates slabs. For quantitative regular strips,
-annuli and time intervals see Lei and Ren
-\cite[Theorem B, Remark 8 and Proposition 9]{LR}. Changes of center
-during propagation appear in \cite[Proposition 3.1(v)]{Tao}
-and \cite[Proposition 7]{Palasek}. Here we switch sources at a
-\emph{fixed scale} in response to obstacles in space.
+We follow Tao's quantitative continuation and scale-summation strategy \cite[Section~5, (5.3)--(5.7) and p.~41]{Tao}, using his Gaussian transfer \cite[Proposition~4.3]{Tao} and weighted Carleman inequality \cite[Lemma~4.1]{Tao}.
+Related ingredients appear in earlier work: physical-space concentration and quantitative epochs in Barker and Prange \cite[Sections~1.1, 3, 6, 7, Lemmas~27 and~29]{BP}; regular strips, annuli, and epochs in Lei and Ren \cite[Theorem~B, Remark~8, Proposition~9]{LR}; cylindrical and slab Carleman estimates in Palasek \cite[Propositions~8--9]{Palasek}; and center changes in \cite[Proposition~3.1(v)]{Tao} and \cite[Proposition~7]{Palasek}.
+In \cite[Proposition~3.1(vi) and Remark~1.5]{Tao}, finding a regular concentric annulus by pigeonholing can force the radius to grow exponentially in $A$, which accounts for one of the three exponentials.
 
-At a fixed scale, the number of unit cubes on which the velocity excess in
-\eqref{eq:epoch-bad} has a large integral is at most a polynomial in $A$. We call
-these cubes exceptional. Each supplies a
-vorticity concentration during its own interval of regularity.
-Starting near the point of interest, move to another exceptional cube
-whenever one obstructs a box to the right. Each move increases the
-first coordinate, so the last cube is at polynomial distance.
-The cost of reaching the near side of the box from this last cube is
-independent of the length of the box. In Section~\ref{sec:slab} we
-use \cite[Lemma 4.1]{Tao} with a weight whose exponent is convex in time and concave
-in space. The exponent is nonpositive at the far faces, so a
-single estimate reaches the observation time. All spatial scales used in this step are
-polynomial. This gives a single exponential lower bound for annular
-energy and, after summation, a double exponential upper bound for
-speed. The count uses a different argument. It locates a fixed amount of
-rescaled high-speed energy near each singular point at the earlier time and counts
-disjoint concentrations. It does not use the propagation of vorticity.
+Here we avoid that exponential growth in radius by switching vorticity sources at a \emph{fixed unit scale} whenever an obstacle blocks a candidate slab (Figure~\ref{fig:slab} in Section~\ref{sec:box}).
+After rescaling to the unit time interval $[-1,0]$ with high-speed initial energy bound $M\ge 2$, the set $\mathcal D$ of exceptional unit cubes where regularity can fail has size at most $P=CM^C$, and each cube in $\mathcal D$ carries concentrated vorticity during its own regular time interval (Proposition~\ref{prop:epoch}).
+Starting from a cube near the origin, we test a one-sided slab $\mathcal B(k)$ extending in the positive $x_1$-direction from the current cube $k$: whenever an exceptional cube lies within distance $20$ of $\mathcal B(k)$, we jump to that cube and repeat.
+Because each jump increases the first coordinate by at least $19$, we never revisit a cube and the walk terminates within polynomial distance in $M$.
 
-\paragraph{What is not proved here.}
-The speed bounds assume that the critical norm is bounded. We construct no
-singular solution, and we do not show that classical solutions stay smooth
-for all time. The constants are not optimized, and we do not claim that two
-exponentials or the third power in the count are optimal. The statements about
-the integral of $|u|^3$ divided by a small positive power of a double
-logarithm concern an upper limit
-and not every late time. The local results concern interior points and say
-nothing about the flow at a wall.
+From this final cube $k$, the Gaussian transfer distance into a unit target ball inside the near end of $\mathcal B(k)$ is independent of the slab size.
+In Section~\ref{sec:slab}, we choose a Carleman weight that is convex in time and concave in space, with quadratic transverse decay so that the weight is nonpositive on all far faces of the slab and a single weighted estimate propagates vorticity to the observation time.
+Every spatial scale therefore stays polynomial in $M$: setting $K=M^C$, we obtain kinetic energy at least $e^{-K}$ in the annulus $1<|x|<K$ (Proposition~\ref{prop:one}), and summing over disjoint geometric scales yields the double-exponential speed bound.
+By contrast, we prove the singular-point bound (Theorem~\ref{thm:count}) without vorticity propagation: using a local energy bootstrap, we attribute to each singular point an amount $cr$ (with $c>0$ absolute) of high-speed kinetic energy on the earlier slice $T-r^2$.
+
+\paragraph{Scope of the results.}
+We do not optimize the absolute constants and make no claim that two exponentials in Theorem~\ref{thm:regular} or the cubic exponent in Theorem~\ref{thm:count} are sharp.
+Corollaries~\ref{cor:orlicz} and~\ref{cor:local-orlicz} concern a limit superior along a sequence of times rather than every late time, and Theorem~\ref{thm:local} and Corollary~\ref{cor:local-orlicz} treat interior regions rather than flow up to a physical wall.
+
+\paragraph{Organization of the paper.}
+In Section~\ref{sec:epoch} we construct the exceptional cubes, regular intervals, and fixed-scale Gaussian transfer.
+In Section~\ref{sec:slab} we prove the one-sided backward heat estimate (Lemma~\ref{lem:slab}).
+In Section~\ref{sec:box} we carry out the monotone rightward walk (Figure~\ref{fig:slab}) to prove Proposition~\ref{prop:one} and Theorem~\ref{thm:persist}(i).
+In Section~\ref{sec:sum} we sum over disjoint annuli to establish Theorem~\ref{thm:regular}, Corollary~\ref{cor:orlicz}, and Theorem~\ref{thm:persist}(ii).
+In Section~\ref{sec:local} we develop the pressure-free harmonic correction and prove Theorem~\ref{thm:local} and Corollary~\ref{cor:local-orlicz}.
+In Section~\ref{sec:count} we prove Theorem~\ref{thm:count} and its weak-$L^p$ and gradient variants.
+We discuss open problems and conjectures in Section~\ref{sec:discussion}, and in Appendix~\ref{sec:derivatives} we prove the self-contained interior derivative bound (Lemma~\ref{lem:derivatives}).
 
 \section{From a velocity concentration to an interval of regularity}
 \label{sec:epoch}
@@ -242,6 +320,7 @@ number $\mu>0$ is fixed, a polynomial bound means a bound by $C M^C$
 for $M\ge2$, with $C$ allowed to depend on $\mu$.
 The cubes below are the unit cubes centered at $k\in\mathbb Z^3$,
 taken half open to partition the space.
+Readers interested primarily in the fixed-scale walk and one-sided slab mechanism may take Proposition~\ref{prop:epoch} and the fixed-scale Gaussian transfer \eqref{eq:epoch-transfer} as black boxes and turn directly to Section~\ref{sec:slab}.
 
 \begin{proposition}\label{prop:epoch}
 For any sufficiently small fixed $\mu>0$ there are $0<a<a_0$ with the
@@ -582,6 +661,7 @@ observation time. We use the general weighted inequality of
 \v Sver\'ak for backward uniqueness \cite[p.~27]{Tao}, but choose a weight whose exponent has a negative spatial
 Hessian. An added energy identity compensates the resulting gradient term, and
 convexity in time pays for the cost of that identity.
+Including a quadratic transverse decay term makes the weight nonpositive on all far faces of the slab $D_\alpha$, which suppresses spatial cutoff errors exponentially.
 
 \begin{lemma}\label{lem:slab}
 There are absolute constants $C$ and $b>0$ with the following property.
@@ -752,24 +832,16 @@ by \eqref{eq:epoch-good} and the box volume. All polynomial factors
 are absorbed by increasing the absolute exponent in $K$.
 \end{proof}
 
-\begin{corollary}\label{cor:persist}
-Let $u$ be a classical whole-space solution on $[0,T)$ with finite
-first singular time $T>0$, and let $x_0$ be a singular point at $T$.
-With the absolute constant $a>0$ fixed at the beginning of this section, set
-\[
- H(r)=r^{-1}\int_{\{|u(T-r^2)|>a/(2r)\}} |u(x,T-r^2)|^2\,dx,
- \qquad K=(2+H(r))^C .
-\]
-For an absolute $C$ and every $0<r\le\sqrt T$,
-\[
- \int_{\{r/2<|x-x_0|<Kr\}} |u(x,t)|^2\,dx
-           \ge r e^{-K}\qquad (T-r^2/K\le t\le T).
-\]
-At $t=T$, $u(\cdot,T)$ is the weak $L^2$ limit of $u(\cdot,t)$ as $t\uparrow T$,
-which exists.
-\end{corollary}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_slab_mechanism.pdf}
+\caption{Geometric comparison of the two propagation steps at unit scale (Proposition~\ref{prop:one}, under $|u(0,0)|>\mu$ and \eqref{eq:epoch-tail}).
+\emph{Top:} Avoiding high-velocity zones by pigeonholing over concentric annuli multiplies the radius exponentially, adding one exponential to the final bound.
+\emph{Bottom:} Switching among at most $P=CM^C$ exceptional cubes in the positive $x_1$-direction keeps every scale polynomial; Gaussian transfer places vorticity in the unit ball $B_1(y_0)$ at distance $40+d$ inside the one-sided regular slab $\mathcal B(k)$ (independent of $\alpha$), behind the solid green near face ($z=1$, where $g\le 4\alpha$), while the weight $g$ vanishes or turns negative on the dashed blue far transverse and right faces.}
+\label{fig:slab}
+\end{figure}
 
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:persist}(i)]
 Normalize $r=1$, $T=0$ and $x_0=0$ by parabolic scaling. In these
 variables run the exceptional cube construction on $[-1,0)$
 with threshold $a$ and $M=2+H(1)$. Every assertion of
@@ -801,23 +873,12 @@ Arzel\`a--Ascoli, and its limit agrees almost everywhere with the trace.
 Thus the lower bound persists at zero. Undoing the scaling multiplies
 the kinetic energy integral by $r$.
 \end{proof}
+
 \section{Summing the concentrations}\label{sec:sum}
 
-We sum the lower bounds over disjoint annuli, as at the end of
-\cite[Section~5, p.~41]{Tao}.
+We sum the annular lower bounds of Proposition~\ref{prop:one} over disjoint geometric scales, following \cite[Section~5, p.~41]{Tao}, to prove Theorem~\ref{thm:regular}, Corollary~\ref{cor:orlicz}, and Theorem~\ref{thm:persist}(ii).
 
-\begin{theorem}\label{thm:regular}
-Let $u$ be a classical solution of the unforced three-dimensional
-Navier--Stokes equations on $\mathbb R^3$ with viscosity one on $[0,T]$.
-Suppose $\sup_{0\le t\le T}\|u(t)\|_3\le A$, $A\ge 2$.
-Then for each integer $j\ge 0$,
-\[
- \sup_{0<t\le T}t^{(1+j)/2}\|\nabla^j u(t)\|_\infty
-       \le \exp\exp(C_j A^{C_j}),
-\]
-where the constant $C_j$ depends only on $j$.
-\end{theorem}
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
 Fix $(x,t)$ and let $U=|u(x,t)|$. For $0<r\le\sqrt t$
 the rescaled field $v(y,s)=r u(x+ry,t+r^2s)$ has
 $\|v(-1)\|_3\le A$, so that \eqref{eq:epoch-tail} holds with
@@ -848,18 +909,8 @@ $r|u(x,t)|>\mu$ and \eqref{eq:epoch-tail} after rescaling, with the
 same $M$ and disjoint annuli $(r,Kr)$. The same argument gives
 $N\le C K^{3/2} e^{3K/2}\|u(t)\|_3^3$.
 
-\begin{corollary}\label{cor:orlicz}
-Let $u$ be a classical solution on $[0,T)$ with finite first
-singular time $T>0$. Write
-$\Lambda(s)=\log\log(e^e+s)$ for $s\ge0$. There are absolute constants
-$\theta,\beta>0$ such that
-\[
- \limsup_{t\uparrow T}\frac{1}{\Lambda((T-t)^{-1})^\beta}
- \int_{\mathbb R^3}\frac{|u(x,t)|^3}{\Lambda(|u(x,t)|)^\theta}\,dx
-       =\infty .
-\]
-\end{corollary}
-\begin{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:orlicz}]
 Fix $t\in[T/2,T)$ and write $A(t)=2+\sup_{0\le s\le t}\|u(s)\|_3$.
 Let $J(t)$ be one plus the running supremum of the displayed
 integral without the time factor. Theorem~\ref{thm:regular} on
@@ -887,25 +938,8 @@ Section~\ref{sec:epoch}. On this interval it agrees with the classical
 solution by uniqueness and prevents breakdown in the interior.
 \end{proof}
 
-\begin{corollary}\label{cor:density}
-Let $u$ be a classical solution on $[0,T)$ with finite first singular
-time $T>0$ and let $x_0$ be a singular point at $T$. With
-$H$ as in Corollary~\ref{cor:persist}, assume for some $0<r_0<\sqrt T$
-and $0\le L<\infty$ that
-\[
- \liminf_{\rho\downarrow0}
- \frac{\int_\rho^{r_0}{\bf1}_{\{H(r)\le L\}}\,dr/r}
-      {\log(r_0/\rho)}>0 .
-\]
-This is positive lower logarithmic density. For every fixed neighborhood $B$
-of $x_0$ and all $t<T$ sufficiently close to $T$,
-\[
- \int_B|u(x,t)|^3\,dx\ge c\log(1/(T-t)),
-\]
-where $c>0$ can depend on $L$ and the lower density.
-\end{corollary}
-\begin{proof}
-Put $K=(2+L)^C$ as in Corollary~\ref{cor:persist}. Take $r_1\le r_0$
+\begin{proof}[Proof of Theorem~\ref{thm:persist}(ii)]
+Put $K=(2+L)^C$ as in Theorem~\ref{thm:persist}(i). Take $r_1\le r_0$
 so small that $B_{Kr_1}(x_0)\subset B$. Among radii in
 $[\sqrt{K(T-t)},r_1]$ with $H(r)\le L$ choose a maximal subset
 whose logarithms are separated by $\log(4K)$. Intervals of radius
@@ -913,41 +947,18 @@ $\log(4K)$ about these logarithms cover the good logarithms,
 so the cardinality is at least $c_L\log(1/(T-t))$ at late times,
 with dependence also on the density. Each selected radius supplies a
 disjoint annulus carrying a fixed positive integral of $|u(t)|^3$ by
-Corollary~\ref{cor:persist} and H\"older, as above.
+Theorem~\ref{thm:persist}(i) and H\"older, as above.
 \end{proof}
+
 \section{An interior estimate}\label{sec:local}
 
-We give a local form of Theorem~\ref{thm:regular}.
-It requires neither pressure control nor boundary data.
-Compare the triple exponential bound in
-\cite[Theorem~1]{BarkerLocal}. We keep the vorticity argument
-inside the original region, using only a spatial extension of
-the velocity on a single time slice. Wolf \cite[(3.3), (4.8)]{Wolf}
-separates a harmonic pressure and obtains an equation for the residual
-velocity. We use the time primitive described by Chamorro,
-Lemari\'e-Rieusset and Mayoufi \cite[Section~2 and Lemma~3.2(A)]{CLM},
-who credit Wolf for the harmonic correction.
-For local smoothing without pressure control see Kwon \cite{Kwon} and
-\cite[Remark~3]{BarkerLocal}. The proof below does not use these results. We quantify the harmonic
-correction on the expanding ball and work with the original vorticity.
+We now prove Theorem~\ref{thm:local} and Corollary~\ref{cor:local-orlicz}, which give a local counterpart of Theorem~\ref{thm:regular} with neither pressure control nor boundary data (compare the triple-exponential bound in \cite[Theorem~1]{BarkerLocal}).
+On an interior cylinder, the global Riesz-transform pressure formula is unavailable, and an uncontrolled harmonic pressure component can accelerate the flow across the domain.
+To bypass any pressure norm while keeping vorticity propagation inside the original cylinder, we split off the harmonic pressure $\Pi_h$, absorb its time primitive $b(x,s)=\int_{-1}^s\nabla\Pi_h(x,\tau)\,d\tau$ into a curl-free drift (leaving the vorticity unchanged), and extend the velocity only on a single time slice.
+Wolf \cite[(3.3), (4.8)]{Wolf} separates a harmonic pressure to obtain a residual velocity equation, and Chamorro, Lemari\'e-Rieusset and Mayoufi \cite[Section~2 and Lemma~3.2(A)]{CLM} introduce its time primitive while crediting Wolf.
+For local smoothing without pressure control see Kwon \cite{Kwon} and \cite[Remark~3]{BarkerLocal}. We do not use those results here; instead we quantify the harmonic primitive directly on an expanding ball and propagate the original vorticity.
 
-\begin{theorem}\label{thm:local}
-Let $(u,p)$ be a smooth solution of the unforced equations on a
-neighborhood of $\overline B_4\times[-4,0]$. Suppose
-\[
- \|u\|_{L^\infty_t L^3_x(B_4\times[-4,0])}\le A,\qquad A\ge2 .
-\]
-Then
-\[
- \|u\|_{L^\infty(B_1\times[-1,0])}\le \exp\exp(C A^C)
-\]
-with an absolute constant $C$. No bound on the pressure is assumed.
-Equivalently, at any radius $r>0$, the same bound holds for $r$
-times the speed on $B_r(x)\times[s-r^2,s]$ under the corresponding
-hypothesis on $B_{4r}(x)\times[s-4r^2,s]$.
-\end{theorem}
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
 Fix an observation point $(x,t)\in B_1\times[-1,0]$.
 At any scale $r=1/R$ with $R\ge100$ use the variables
 \[
@@ -1191,19 +1202,7 @@ radius $(C A^C)^{-1}$ and using only the local $L^3$ bound at
 time $t$. This proves the asserted estimate.
 \end{proof}
 
-\begin{corollary}\label{cor:local-orlicz}
-Let $\Omega\subset\mathbb R^3$ be open, $T\in\mathbb R$ and $\tau>0$. Let $(u,p)$
-be a solution of the unforced equations that is smooth on
-$\Omega\times(T-\tau,T)$ and locally suitable up to $T$,
-with $p\in L^{3/2}(B\times(T-\tau',T))$ for each ball $B$ compactly
-contained in $\Omega$ and each $0<\tau'<\tau$.
-At every interior singular point $x_0$ at time $T$,
-the conclusion of Corollary~\ref{cor:orlicz} holds with possibly
-different absolute exponents and with the spatial integral restricted
-to any fixed neighborhood of $x_0$ inside $\Omega$.
-\end{corollary}
-
-\begin{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:local-orlicz}]
 Translate $x_0$ to zero. Fix $0<d<1$ small enough that the closed
 ball of radius $2d$ is inside the neighborhood and $5d^2<\tau$, so that
 the solution is defined on the last $5d^2$ units of time.
@@ -1266,65 +1265,20 @@ near the point, a contradiction.
 
 \section{Counting simultaneous singular points}\label{sec:count}
 
-Choe, Wolf and Yang \cite[Theorem~2]{CWY} obtained finiteness at
-each singular time under uniform control in weak $L^3$.
-Barker \cite[Theorem~2]{Barker} obtained a bound of order $M^{20}$
-at the first singular time when the weak $L^3$ norm is at most $M$
-along a sequence approaching that time. His Remark~1 also gives
-$C_s M^{6s}$ for $3<s\le10/3$ in this setting, and $C_s M^{2s}$ for the
-same $s$ under the stronger assumption \cite[(72)]{Barker} that the weak $L^3$ norm is at
-most $M$ at all times of the interval before the singular time. Related hypotheses include
-the weak-in-time Serrin condition in \cite[Theorem~5.3]{WZ} and
-the sequence of Besov bounds in \cite[Theorem~B]{Popkin}.
-Popkin's Theorem~B states the bound $C_{q,s} M^{6q-9}$ in his
-solution class, including $s=-1+3/q$, while
-Proposition~5.2 there is stated for $s>-1+3/q$. Our proof uses neither.
-For every fixed $\varepsilon>0$ take $q=3+\varepsilon/6$
-and $s=-1+3/q$. The stated theorem then yields the exponent
-$9+\varepsilon$ under the sequential weak $L^3$ hypothesis in that class. Indeed the heat characterization of
-$\dot B^s_{q,\infty}$ and
-$\|e^{t\Delta}f\|_q\le C_q t^{-(1-3/q)/2}\|f\|_{3,\infty}$
-give the embedding. The latter estimate follows by splitting at
-$|f|=t^{-1/2}\|f\|_{3,\infty}$, applying $L^q$ contraction to
-the lower part and the $L^2$ to $L^q$ heat estimate to the upper
-part, and integrating the distribution function in each norm.
-Barker considers weak Leray--Hopf solutions and Popkin suitable weak
-Leray--Hopf solutions, each at the first time at which smoothness is lost.
-Proposition~\ref{prop:count} is stated for classical solutions on $[0,T)$,
-where $T$ is the first singular time.
+Choe, Wolf and Yang \cite[Theorem~2]{CWY} proved finiteness of the singular set at each singular time under uniform weak-$L^3$ control.
+At the first singular time, Barker \cite[Theorem~2]{Barker} proved an $O(M^{20})$ bound when the weak-$L^3$ norm is at most $M$ along a sequence $s_n\uparrow T$. His Remark~1 also gives $C_s M^{6s}$ for $3<s\le10/3$ in this sequential setting, and $C_s M^{2s}$ under the stronger uniform assumption \cite[(72)]{Barker} at all times before $T$.
+Related hypotheses include the weak-in-time Serrin condition in \cite[Theorem~5.3]{WZ} and sequential Besov bounds in \cite[Theorem~B]{Popkin}.
+Popkin's Theorem~B gives $C_{q,s} M^{6q-9}$ in his solution class, including the endpoint $s=-1+3/q$ (whereas his intermediate Proposition~5.2 is stated for strict $s>-1+3/q$); we use neither in our proof.
+Taking $q=3+\varepsilon/6$ and $s=-1+3/q$ yields the exponent $9+\varepsilon$ for every fixed $\varepsilon>0$ under sequential weak-$L^3$ control in that class, via the heat characterization of $\dot B^s_{q,\infty}$ and the estimate $\|e^{t\Delta}f\|_q\le C_q t^{-(1-3/q)/2}\|f\|_{3,\infty}$.
+We obtain the latter bound by splitting at $|f|=t^{-1/2}\|f\|_{3,\infty}$, applying $L^q$ contraction below and $L^2\to L^q$ heat decay above, and integrating the distribution function.
+Barker considers weak Leray--Hopf solutions and Popkin suitable weak Leray--Hopf solutions at the first loss of smoothness, whereas we state Theorem~\ref{thm:count} for classical solutions on $[0,T)$ with first singular time $T$.
 
-Counting a finite set of singular points by disjoint balls that each
-carry a fixed amount of a scaled quantity has precedents in
-\cite[Section~4.1]{Barker}, \cite[Section~5.2]{Popkin},
-\cite[Corollary~9]{BP} and in the earlier qualitative arguments cited there.
-Here we count disjoint concentrations of the kinetic energy
-\emph{at the initial end of each rescaled interval}.
-A local energy estimate separates the cost of one concentration
-from the distance at which it may occur. This cost is an absolute
-constant, and only the distance grows with the measured tail $H(r)$ defined next.
+Precedents for counting singular points via disjoint balls carrying a fixed scaled quantity appear in \cite[Section~4.1]{Barker}, \cite[Section~5.2]{Popkin}, \cite[Corollary~9]{BP}, and earlier qualitative work cited there.
+We instead locate disjoint concentrations of high-speed kinetic energy at the \emph{initial} slice $T-r^2$ of each rescaled interval.
+At unit scale, if a ball of radius $R$ centered at a singular point carried little initial high-speed energy, the local energy inequality and a radial shell bootstrap would keep the solution small enough to apply the Caffarelli--Kohn--Nirenberg criterion, contradicting singularity at the center.
+Separating the absolute energy cost $cr$ of each concentration from the radius $C(1+H(r)^{5/3})r$ at which it must appear yields the covering bound and \eqref{eq:count}, where $H(r)$ is the scaled high-speed tail of Theorem~\ref{thm:persist} (with the absolute threshold $a>0$ chosen small enough for both arguments).
 
-Let $u$ be a classical solution on $\mathbb R^3\times[0,T)$ with
-finite first singular time $T>0$. Let $\Sigma_T$ be the set of singular points
-at $T$, as defined in the Introduction.
-For $0<r<\sqrt T$ recall the quantity in Corollary~\ref{cor:persist},
-\[
- H(r)=\frac1r\int_{\{|u(T-r^2)|>a/(2r)\}} |u(x,T-r^2)|^2\,dx .
-\]
-The choice of $a$ is absolute and is made small enough for both arguments.
-Write $\|f\|_{p,\infty}=\sup_{\lambda>0}
-\lambda|\{|f|>\lambda\}|^{1/p}$.
-
-\begin{proposition}\label{prop:count}
-For each $0<r<\sqrt T$, the set $\Sigma_T$ is covered by at most $C H(r)$
-balls of radius $C(1+H(r)^{5/3})r$. In particular,
-\begin{equation}\label{eq:count}
- \#\Sigma_T\le C\liminf_{r\downarrow0}H(r)
- \le C'\liminf_{s\uparrow T}\|u(s)\|_{3,\infty}^3 .
-\end{equation}
-All constants are absolute.
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
 Fix $x_0\in\Sigma_T$. Replace the velocity by
 $r u(x_0+r x,T+r^2 t)$ on $-1\le t<0$, keeping the notation $u$,
 and put $H=H(r)$. We will find a ball of radius two centered within
@@ -1458,6 +1412,53 @@ $c'/r$ there by H\"older. Apply Sobolev to the cutoff velocities and
 sum. After multiplication by $r$, the terms with derivatives of the
 fixed cutoffs tend to zero by finite energy. This proves the claim.
 
+
+\section{Discussion}\label{sec:discussion}
+
+By replacing concentric-annulus pigeonholing with fixed-scale source switching in a one-sided slab, we remove one exponential from Tao's quantitative $L^3$ regularity bound.
+Both our global bound (Theorem~\ref{thm:regular}) and our pressure-free interior bound (Theorem~\ref{thm:local}) achieve double-exponential order $\exp\exp(CA^C)$, and we sharpen the Orlicz blowup rate to two iterated logarithms (Corollaries~\ref{cor:orlicz} and~\ref{cor:local-orlicz}).
+Separately, attributing an absolute amount of rescaled high-speed energy to the earlier slice $T-r^2$ lowers the sequential weak-$L^3$ singular-point count to $\#\Sigma_T\le C M^3$ (Theorem~\ref{thm:count}).
+
+The remaining bottleneck in the speed bound is the scale-summation step.
+In Proposition~\ref{prop:one}, every spatial scale is already polynomial in $M=2+A^3/a$, and Carleman propagation across the one-sided regular slab $\mathcal B(k)$ loses only a \emph{single} exponential $e^{-K}$.
+The second exponential enters only in Section~\ref{sec:sum}, when we sum $e^{-K}$ over disjoint geometric annuli $r_i=\sqrt{t}\,(2K)^{-i}$ and must allow up to $e^{3K/2}$ active scales before contradicting $\|u(t)\|_3\le A$.
+Breaking the double-exponential barrier requires controlling how many successive scales can carry little terminal $L^3$ mass while $\sqrt{t}\,\|u(t)\|_\infty$ reaches a new maximum.
+We collect four open problems and conjectures motivated by these limits.
+
+\begin{conjecture}[Single-exponential critical bound]\label{conj:single-exp}
+Let $u$ be a classical solution of the unforced three-dimensional Navier--Stokes equations \eqref{eq:ns} on $\mathbb R^3\times[0,T]$ at unit viscosity with $\sup_{0\le t\le T}\|u(t)\|_3\le A$ and $A\ge2$. Then there exists an absolute constant $C>0$ such that
+\[
+ \sup_{0<t\le T}\sqrt{t}\,\|u(t)\|_\infty \le \exp(C A^C).
+\]
+In particular, at any finite first singular time $T$, the critical $L^3$ norm grows at least as a positive power of $\log(1/(T-t))$ along a sequence of times $t\uparrow T$.
+\end{conjecture}
+
+Conjecture~\ref{conj:single-exp} matches (up to the power of the logarithm) the single-logarithmic blowup rate that Barker and Prange \cite{BP} proved under Type~I weak-$L^3$ control, and that we prove in Theorem~\ref{thm:persist}(ii) under positive lower logarithmic density of bounded high-speed tails.
+Inside our framework, proving Conjecture~\ref{conj:single-exp} reduces to bounding the number of relevant disjoint scales in Section~\ref{sec:sum} by a polynomial in $A$, instead of the exponential factor $e^{3K/2}$ from Proposition~\ref{prop:one}.
+
+\begin{openquestion}[Full limit versus limit superior at blowup]\label{oq:full-limit}
+Can we upgrade the limit superior in Corollaries~\ref{cor:orlicz} and~\ref{cor:local-orlicz} to a full limit as $t\uparrow T$, obtaining a quantitative counterpart of Seregin's qualitative blowup theorem \cite{Seregin} without an auxiliary density assumption such as Theorem~\ref{thm:persist}(ii)?
+\end{openquestion}
+
+As Tao noted in \cite[Remark~1.6]{Tao}, quantitative Carleman bounds naturally produce lower bounds along a sequence of times where the running supremum of $\|u(s)\|_3$ grows.
+Bridging the gaps between good scales for every late time $t\uparrow T$ remains open without Type~I or density control.
+
+\begin{openquestion}[Sharpness of the cubic singular-point exponent]\label{oq:count-sharp}
+Does there exist an exponent $\gamma<3$ such that $\#\Sigma_T\le C\liminf_{s\uparrow T}\|u(s)\|_{3,\infty}^\gamma$ for all classical solutions of \eqref{eq:ns} on $[0,T)$ with first singular time $T$, or is the cubic exponent of Theorem~\ref{thm:count} optimal?
+\end{openquestion}
+
+In a hypothetical multi-point blowup, each singular point carries a fixed scale-invariant $L^{3,\infty}$ quantum of velocity, so $N$ well-separated singular profiles naturally satisfy $\|u\|_{3,\infty}^3\asymp N$.
+That scaling matches the upper bound $\#\Sigma_T\le C M^3$ of Theorem~\ref{thm:count}.
+Whereas proving an improved upper bound $\gamma<3$ requires no blowup construction, establishing optimality of $\gamma=3$ would require constructing multi-point finite-time singular solutions; we prove only the upper bound here.
+
+\begin{openquestion}[Boundary regularity at a flat no-slip wall]\label{oq:wall}
+Let $(u,p)$ be a smooth solution of \eqref{eq:ns} on a neighborhood of the closed half-cylinder $\overline B_4^+\times[-4,0]$ satisfying the homogeneous no-slip condition $u=0$ on $\{x_3=0\}$, with $\|u\|_{L^\infty_t L^3_x(B_4^+\times[-4,0])}\le A$ ($A\ge2$). Does the double-exponential bound $\|u\|_{L^\infty(B_1^+\times[-1,0])}\le\exp\exp(CA^C)$ hold first under an auxiliary local $L^{3/2}$ pressure bound, and can that pressure norm be omitted at the wall?
+\end{openquestion}
+
+In the proof of Theorem~\ref{thm:local}, we can orient the rightward walk along $e_1$ parallel to the flat wall $\{x_3=0\}$ so that the one-sided slab stays clear of the boundary once exceptional cubes are controlled.
+Near the wall, however, adding the harmonic time primitive $b=\int_{-1}^s\nabla\Pi_h$ violates the no-slip condition $V=0$ on $\{x_3=0\}$, and nonlocal harmonic pressure gradients can drive boundary-layer vorticity; whether a pressure-free bound holds at a flat wall therefore remains open.
+
+
 \appendix
 \section{Interior spatial derivatives}\label{sec:derivatives}
 
@@ -1563,8 +1564,8 @@ T.~Barker and C.~Prange,
 
 \bibitem{CKN}
 L.~Caffarelli, R.~Kohn and L.~Nirenberg,
-\emph{Partial regularity of suitable weak solutions of the Navier--Stokes equations},
-\href{https://doi.org/10.1002/cpa.3160350604}{Comm. Pure Appl. Math. \textbf{35} (1982), 771--831}.
+\href{https://doi.org/10.1002/cpa.3160350604}{\emph{Partial regularity of suitable weak solutions of the Navier--Stokes equations}},
+Comm. Pure Appl. Math. \textbf{35} (1982), 771--831.
 
 \bibitem{CLM}
 D.~Chamorro, P.~G.~Lemari\'e-Rieusset and K.~Mayoufi,
@@ -1582,12 +1583,17 @@ L.~Escauriaza, G.~A.~Seregin and V.~\v Sver\'ak,
 \emph{$L_{3,\infty}$-solutions of Navier--Stokes equations and backward uniqueness},
 Uspekhi Mat. Nauk \textbf{58} (2003), 3--44.
 
+\bibitem{Fefferman}
+C.~L.~Fefferman,
+\href{https://www.claymath.org/millennium/navier-stokes-equation/}{\emph{Existence and smoothness of the Navier--Stokes equation}},
+in \emph{The Millennium Prize Problems}, Clay Mathematics Institute, Cambridge, MA, and American Mathematical Society, Providence, RI, 2006, pp.~57--67.
+
 \bibitem{JS}
 H.~Jia and V.~\v Sver\'ak,
 \emph{Local-in-space estimates near initial time for weak solutions
 of the Navier--Stokes equations and forward self-similar solutions},
-\href{https://doi.org/10.1007/s00222-013-0468-x}{Invent. Math. \textbf{196} (2014), 233--265}.
-Numbering as in \href{https://arxiv.org/abs/1204.0529v1}{arXiv:1204.0529v1}.
+\href{https://doi.org/10.1007/s00222-013-0468-x}{Invent. Math. \textbf{196} (2014), 233--265}
+(numbering as in \href{https://arxiv.org/abs/1204.0529v1}{arXiv:1204.0529v1}).
 
 \bibitem{Kwon}
 H.~Kwon,
@@ -1602,7 +1608,8 @@ Z.~Lei and X.~Ren,
 \bibitem{Palasek}
 S.~Palasek,
 \emph{Improved quantitative regularity for the Navier--Stokes equations in a scale of critical spaces},
-\href{https://arxiv.org/abs/2101.08586v2}{arXiv:2101.08586v2} (2021).
+\href{https://doi.org/10.1007/s00205-021-01709-5}{Arch. Ration. Mech. Anal. \textbf{242} (2021), 1479--1531}
+(numbering as in \href{https://arxiv.org/abs/2101.08586v2}{arXiv:2101.08586v2}).
 
 \bibitem{PV}
 B.~Pineau and V.~Vicol,
@@ -1621,17 +1628,27 @@ S.~Schiffer,
 \emph{$L^\infty$-truncation of closed differential forms},
 \href{https://arxiv.org/abs/2102.07568v1}{arXiv:2102.07568v1} (2021).
 
+\bibitem{Seregin}
+G.~Seregin,
+\href{https://doi.org/10.1007/s00220-011-1391-x}{\emph{A certain necessary condition of potential blow up for Navier--Stokes equations}},
+Comm. Math. Phys. \textbf{312} (2012), 833--845.
+
 \bibitem{Serrin}
 J.~Serrin,
-\emph{On the interior regularity of weak solutions of the Navier--Stokes equations},
-\href{https://doi.org/10.1007/BF00253344}{Arch. Rational Mech. Anal. \textbf{9} (1962), 187--195}.
+\href{https://doi.org/10.1007/BF00253344}{\emph{On the interior regularity of weak solutions of the Navier--Stokes equations}},
+Arch. Ration. Mech. Anal. \textbf{9} (1962), 187--195.
+
+\bibitem{Smale}
+S.~Smale,
+\href{https://doi.org/10.1007/BF03025291}{\emph{Mathematical problems for the next century}},
+Math. Intelligencer \textbf{20} (1998), no.~2, 7--15.
 
 \bibitem{Tao}
 T.~Tao,
 \emph{Quantitative bounds for critically bounded solutions
 to the Navier--Stokes equations},
-\href{https://doi.org/10.1090/pspum/104/01874}{Proc. Sympos. Pure Math. \textbf{104} (2021), 149--193}.
-Numbering as in \href{https://arxiv.org/abs/1908.04958v2}{arXiv:1908.04958v2}.
+\href{https://doi.org/10.1090/pspum/104/01874}{Proc. Sympos. Pure Math. \textbf{104} (2021), 149--193}
+(numbering as in \href{https://arxiv.org/abs/1908.04958v2}{arXiv:1908.04958v2}).
 
 \bibitem{WZ}
 W.~Wang and Z.~Zhang,
@@ -1643,6 +1660,11 @@ singular points to the Navier--Stokes equations},
 J.~Wolf,
 \href{https://www.impan.pl/en/publishing-house/banach-center-publications/all/81/0/86774/a-direct-proof-of-the-caffarelli-kohn-nirenberg-theorem}{\emph{A direct proof of the Caffarelli--Kohn--Nirenberg theorem}},
 Banach Center Publ. \textbf{81} (2008), 533--552.
+
+\bibitem{Yudovich}
+V.~I.~Yudovich,
+\href{https://doi.org/10.17323/1609-4514-2003-3-2-711-737}{\emph{Eleven great problems of mathematical hydrodynamics}},
+Mosc. Math. J. \textbf{3} (2003), no.~2, 711--737.
 
 \end{thebibliography}
 \end{document}

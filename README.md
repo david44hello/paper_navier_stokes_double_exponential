@@ -1,14 +1,15 @@
 # Two Exponentials Suffice to Bound 3D Navier–Stokes Speed in Terms of the Critical Lebesgue Norm
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-27)  
+**Version:** `v3` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/MDZGX.RCMCJ  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25683350  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25675590
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25703548  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25675590  
+**Hexagon Math:** https://hexagonmath.org/2612.09240
 
 ## Abstract
 
-We consider the unforced incompressible Navier–Stokes equations on ℝ³ with viscosity one. If the velocity u of a classical solution satisfies ‖u(s)‖_{L³} ≤ A for 0 ≤ s ≤ t, where A ≥ 2, we prove that √t ‖u(t)‖_{L∞} ≤ exp(exp(C A^C)) with an absolute constant C. This removes one exponential from Tao's bound for the same solutions. A double exponential was known before under axial symmetry or with spatial weights. The same bound holds in the interior of a space-time cylinder, using only a bound on the spatial L³ norm of the velocity uniform in time on a larger cylinder. No bound on the pressure is needed. Suppose now that a classical solution breaks down at a first singular time T. Then, for some absolute constants θ, β > 0, the integral of |u|³/(log log(e^e + |u|))^θ over ℝ³ is not bounded by any constant multiple of (log log(1/(T − t)))^β as t → T. Near a singular point, one whole-space measurement of the kinetic energy carried at high speed at an earlier time determines a lower bound for the energy in an annulus around the point, at all times close to T and, for the weak L² trace, at T. The number of singular points at time T is at most a constant times the cube of the lower limit of the weak L³ norm as t → T. The proof of the speed bound finds a box in which the flow is regular. It moves from one exceptional unit cube to the next so that one coordinate increases at every move, and then it propagates vorticity through the box with a weight that is convex in time.
+We study smooth solutions of the unforced 3D Navier–Stokes equations at unit viscosity whose velocity u, Riesz-transform pressure, and derivatives lie in L²(ℝ³) uniformly on compact time intervals. If ‖u(s)‖_{L³} ≤ A on [0, t] (A ≥ 2), then t^{(1+j)/2} ‖∇^j u(t)‖_{L∞} ≤ exp(exp(C_j A^{C_j})) for every j ≥ 0, with C_j depending only on j. This removes one exponential from Tao's bound for general unweighted L³ flows, whereas two exponentials were known only under axial symmetry or in spatially weighted critical L^q spaces (q > 3). For smooth local solutions, the same bound holds for r ‖u‖_{L∞} on B_r(x) × [s − r², s] from a uniform L³ bound A ≥ 2 on B_{4r}(x) × [s − 4r², s], with no pressure norm. At a finite first singular time T, a double-logarithmic Orlicz L³ integral exceeds any multiple of (log log(1/(T − t)))^β along a sequence t_n ↑ T for an absolute β > 0 (globally, and locally near any interior singular point for flows smooth before T and locally suitable with locally L^{3/2} pressure up to T), settling in the limit-superior sense and sharpening by one logarithm Tao's Orlicz conjecture. For these global flows on ℝ³ × [0, T), we also quantify single-slice annular energy persistence up to the weak L² trace at T and bound the singular-point count at T by C lim inf_{t ↑ T} ‖u(t)‖_{L^{3,∞}}³ for an absolute C.
 
 ## Lean 4 Verification
 
@@ -16,8 +17,9 @@ Lean source link (when available): https://github.com/david44hello/paper_navier_
 
 ## Contents
 
-- `paper/navier_stokes_double_exponential_v2.pdf`: the paper (v2, 19 pages).
-- `paper/navier_stokes_double_exponential_v2.tex`: its LaTeX source.
+- `paper/navier_stokes_double_exponential_v3.pdf`: the paper (v3, 24 pages).
+- `paper/navier_stokes_double_exponential_v3.tex`: its LaTeX source.
+- `paper/figures/fig1_speed_bounds.pdf, paper/figures/fig2_singular_count.pdf, paper/figures/fig3_slab_mechanism.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `prior/`: required license texts for earlier or third-party material.
 - `SHA256SUMS`: checksums of the files.
